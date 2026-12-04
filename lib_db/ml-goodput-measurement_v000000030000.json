@@ -1,0 +1,3192 @@
+{
+  "GoodputUtilsTest": {
+    "test_gcp_options_defaults": [
+      "self"
+    ],
+    "test_gcp_options_initialization": [
+      "self"
+    ],
+    "test_get_cluster_name_success": [
+      "self",
+      "mock_get_metadata"
+    ],
+    "test_get_cluster_name_failure": [
+      "self",
+      "mock_get_metadata"
+    ],
+    "test_get_accelerator_type": [
+      "self",
+      "mock_get_metadata"
+    ],
+    "test_get_accelerator_type_without_metadata": [
+      "self",
+      "mock_get_metadata"
+    ],
+    "test_get_gcp_metadata_success": [
+      "self",
+      "mock_session_cls"
+    ],
+    "test_get_gcp_metadata_404": [
+      "self",
+      "mock_session_cls"
+    ],
+    "test_compute_baseline_step_time": [
+      "self"
+    ],
+    "test_compute_ideal_step_time_min_step_time": [
+      "self"
+    ]
+  },
+  "BadputType": [],
+  "GoodputInfo": [],
+  "_CURSOR_TIME": [],
+  "_step_entry": [
+    "step",
+    "timestamp"
+  ],
+  "_write_timeline": [
+    "cache_dir",
+    "job_name",
+    "entries"
+  ],
+  "GoodputCacheTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_update_cached_entries": [
+      "self"
+    ],
+    "test_update_goodput_info": [
+      "self"
+    ],
+    "test_clear_cache": [
+      "self"
+    ],
+    "test_new_cache_resumes_from_local_files": [
+      "self"
+    ],
+    "test_new_cache_without_local_files_starts_empty": [
+      "self"
+    ],
+    "test_recent_entry_ids_are_pruned_to_overlap": [
+      "self"
+    ],
+    "test_metadata_round_trip": [
+      "self"
+    ],
+    "test_metadata_without_ids_caps_overlap": [
+      "self"
+    ],
+    "test_cached_entries_are_sorted_by_timestamp": [
+      "self"
+    ],
+    "test_timeline_without_metadata_is_cleared": [
+      "self"
+    ],
+    "test_is_cache_empty": [
+      "self"
+    ],
+    "test_get_step_info": [
+      "self"
+    ],
+    "test_update_job_start_time": [
+      "self"
+    ],
+    "test_update_job_end_time": [
+      "self"
+    ]
+  },
+  "get_timestamp_from_log_entry": [],
+  "_to_aware": [
+    "dt"
+  ],
+  "MockCloudLogger": {
+    "__init__": [
+      "self",
+      "job_name",
+      "logger_name"
+    ],
+    "write_cloud_logging_entry": [
+      "self",
+      "entry"
+    ],
+    "read_cloud_logging_entries": [
+      "self",
+      "start_time",
+      "end_time",
+      "last_entry_info"
+    ],
+    "read_new_entries": [
+      "self",
+      "last_entry_info",
+      "end_time",
+      "overlap_seconds",
+      "known_entry_ids",
+      "start_time"
+    ]
+  },
+  "ElasticGoodputTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_record_elastic_slice_counts": [
+      "self"
+    ],
+    "test_record_elastic_slice_counts_no_timestamp": [
+      "self"
+    ],
+    "test_record_elastic_slice_counts_logging_disabled": [
+      "self"
+    ]
+  },
+  "ElasticGoodputCalculatorTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_compute_time_weighted_efficiency": [
+      "self"
+    ],
+    "test_get_current_productive_and_unproductive_time_elastic": [
+      "self"
+    ],
+    "test_get_job_goodput_details_elastic": [
+      "self"
+    ],
+    "test_elastic_sequential_restart_without_job_start_time": [
+      "self"
+    ],
+    "test_multi_worker_restore_inside_elastic_reinit": [
+      "self"
+    ],
+    "test_restore_inside_training_prep_inside_elastic_reinit": [
+      "self"
+    ]
+  },
+  "ValueType": [],
+  "GCPMetrics": [],
+  "patch": [],
+  "GoogleAPIError": [],
+  "GCPMetricsTest": {
+    "setUp": [
+      "self",
+      "mock_client"
+    ],
+    "test_create_time_series": [
+      "self"
+    ],
+    "test_send_metrics": [
+      "self",
+      "mock_time",
+      "mock_logger"
+    ],
+    "test_send_metrics_failure": [
+      "self",
+      "mock_logging_error"
+    ]
+  },
+  "_CloudLogger": [],
+  "_log_entry": [
+    "payload",
+    "timestamp",
+    "insert_id"
+  ],
+  "CloudLoggerTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_init_captures_project_id": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_get_filter_msg": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_get_filter_msg_no_project": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_read_passes_filter_to_client": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_write_logs_entry": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_default_retention": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_custom_retention": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_calculator_passes_retention": [
+      "self",
+      "mock_client_cls"
+    ]
+  },
+  "CloudLoggerReadNewEntriesTest": {
+    "setUp": [
+      "self"
+    ],
+    "_make_logger": [
+      "self",
+      "mock_client_cls",
+      "entries"
+    ],
+    "_passed_filter": [
+      "self",
+      "logger"
+    ],
+    "test_overlap_window_has_no_insert_id_tiebreak": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_zero_overlap_keeps_insert_id_tiebreak": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_drops_known_ids_and_never_moves_cursor_backward": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_without_cursor_reads_retention_window": [
+      "self",
+      "mock_client_cls"
+    ]
+  },
+  "CloudLoggerAsyncWritesTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_handler_attached_with_propagate_false": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_write_drops_entries_for_other_job": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_flush_forwards_to_handler": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_flush_with_timeout_returns_true_when_handler_completes": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_flush_with_timeout_gives_up_when_handler_blocks": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_flush_without_timeout_blocks_until_handler_completes": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_two_instances_same_log_name_do_not_share_handlers": [
+      "self",
+      "mock_client_cls"
+    ]
+  },
+  "GoodputRecorderFlushTest": {
+    "test_flush_forwards_to_cloud_logger": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_flush_forwards_timeout_and_result": [
+      "self",
+      "mock_client_cls"
+    ],
+    "test_flush_is_noop_when_logging_disabled": [
+      "self"
+    ]
+  },
+  "compute_ideal_step_time": [],
+  "GoodputType": [],
+  "IntervalMetricType": [],
+  "_TEST_JOB_START_TIME": [],
+  "_TEST_PROGRAM_STARTUP_TIME": [],
+  "_TEST_TPU_INIT_TIME": [],
+  "_TEST_TRAINING_PREPARATION_TIME": [],
+  "_TEST_DATA_LOADING_TIME": [],
+  "_TEST_STEP_START_TIME": [],
+  "_TEST_TOTAL_STEPS": [],
+  "_TEST_STEP_TIME": [],
+  "_TEST_JOB_END_TIME": [],
+  "_TEST_FIRST_STEP_EXTRA_TIME": [],
+  "_TEST_ANOMALOUS_STEP_TIME": [],
+  "_TEST_CUSTOM_BADPUT_TIME": [],
+  "MockSaveStepStatistics": {},
+  "MockRestoreStepStatistics": {},
+  "GoodputTest": {
+    "setUp": [
+      "self"
+    ],
+    "_mock_sample_program": [
+      "self"
+    ],
+    "_mock_sample_program_with_badput": [
+      "self"
+    ],
+    "test_goodput_recorder": [
+      "self"
+    ],
+    "test_goodput_recorder_badput": [
+      "self"
+    ],
+    "test_goodput_calculator": [
+      "self"
+    ],
+    "test_has_job_end_entry": [
+      "self"
+    ],
+    "test_goodput_with_startup_badput": [
+      "self"
+    ]
+  },
+  "GoodputDisruptionCompleteRestartTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_goodput_calculator": [
+      "self"
+    ]
+  },
+  "GoodputDisruptionPartialRestartTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_goodput_calculator": [
+      "self"
+    ],
+    "test_goodput_with_startup_badput": [
+      "self"
+    ]
+  },
+  "GoodputPathwaysTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_goodput_with_anomalous_steps_single_disruption": [
+      "self"
+    ],
+    "test_goodput_with_anomalous_steps_multiple_disruptions": [
+      "self"
+    ]
+  },
+  "BadputTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_tpu_init_recorder": [
+      "self"
+    ],
+    "test_training_prep_recorder": [
+      "self"
+    ],
+    "test_training_prep_recorder_no_timestamps": [
+      "self"
+    ],
+    "test_data_loading_recorder": [
+      "self"
+    ],
+    "test_data_loading_recorder_no_timestamps": [
+      "self"
+    ],
+    "test_badput_calculator_tpu_initialization": [
+      "self"
+    ],
+    "test_badput_calculator_training_preparation": [
+      "self"
+    ],
+    "test_badput_calculator_sync_data_loading": [
+      "self"
+    ],
+    "test_badput_calculator_async_data_loading": [
+      "self"
+    ],
+    "test_badput_calculator_program_startup": [
+      "self"
+    ],
+    "test_badput_calculator_program_startup_with_disruptions": [
+      "self"
+    ],
+    "test_badput_calculator_program_startup_delayed_compilation": [
+      "self"
+    ],
+    "test_badput_calculator_program_startup_multiple_slow_steps": [
+      "self"
+    ],
+    "_compute_startup_overhead": [
+      "self",
+      "step_times",
+      "min_step",
+      "prior_step_times"
+    ],
+    "test_compute_segment_startup_overhead_charges_all_anomalous_steps": [
+      "self"
+    ],
+    "test_compute_segment_startup_overhead_skips_non_anomalous_steps": [
+      "self"
+    ],
+    "test_compute_segment_startup_overhead_always_charges_slowest_step": [
+      "self"
+    ],
+    "test_compute_segment_startup_overhead_ignores_steps_after_window": [
+      "self"
+    ],
+    "test_compute_segment_startup_overhead_single_step_segment": [
+      "self"
+    ],
+    "test_badput_calculator_wasted_progress_and_disruptions": [
+      "self"
+    ],
+    "test_badput_calculator_jump_forward_rollback": [
+      "self"
+    ],
+    "test_badput_calculator_sequential_restart_deferred_credit": [
+      "self"
+    ],
+    "test_badput_calculator_unknown_badput": [
+      "self"
+    ],
+    "test_badput_calculator_checkpoint_badput": [
+      "self"
+    ],
+    "_record_training_prep_and_steps": [
+      "self",
+      "job_start_time"
+    ],
+    "_write_restore_entry": [
+      "self",
+      "start_time",
+      "duration_secs",
+      "include_manager_start_time"
+    ],
+    "_get_badput_breakdown_total": [
+      "self",
+      "goodput_pct",
+      "breakdown"
+    ],
+    "test_checkpoint_restore_inside_training_prep_not_double_counted": [
+      "self"
+    ],
+    "test_checkpoint_restore_outside_training_prep_unchanged": [
+      "self"
+    ],
+    "test_checkpoint_restore_partially_inside_training_prep": [
+      "self"
+    ],
+    "test_checkpoint_restore_without_start_time_keeps_training_prep": [
+      "self"
+    ],
+    "test_checkpoint_restore_multi_worker_inside_training_prep": [
+      "self"
+    ],
+    "test_extract_restore_intervals_separates_repeated_restores": [
+      "self"
+    ],
+    "test_goodput_badput_with_interval_query": [
+      "self"
+    ],
+    "_generate_step_start_times": [
+      "self",
+      "number_of_steps",
+      "start_time"
+    ],
+    "test_get_step_deviation": [
+      "self"
+    ],
+    "_record_steps_at": [
+      "self",
+      "t0",
+      "step_offsets"
+    ],
+    "_record_custom_badput_event": [
+      "self",
+      "t0",
+      "start_seconds",
+      "end_seconds"
+    ],
+    "test_get_step_times_excludes_custom_badput_event": [
+      "self"
+    ],
+    "test_get_step_times_ignores_partially_overlapping_custom_badput_event": [
+      "self"
+    ],
+    "test_get_step_times_excludes_custom_badput_event_and_checkpoint_save": [
+      "self"
+    ],
+    "test_get_step_deviation_excludes_custom_badput_event": [
+      "self"
+    ],
+    "test_get_step_deviation_sub_second_steps": [
+      "self"
+    ],
+    "test_badput_calculator_custom_sync_badput": [
+      "self"
+    ],
+    "test_badput_calculator_custom_sync_badput_in_last_step": [
+      "self"
+    ],
+    "test_goodput_with_disruption_and_caching": [
+      "self"
+    ],
+    "test_badput_calculator_infrastructure_badput_from_disruption": [
+      "self"
+    ]
+  },
+  "GoodputStepDeviationConcurrencyTest": {
+    "setUp": [
+      "self"
+    ],
+    "_mock_sample_program": [
+      "self"
+    ],
+    "test_concurrent_goodput_and_step_deviation": [
+      "self"
+    ]
+  },
+  "GoodputExclusionIntegrationTest": {
+    "setUp": [
+      "self"
+    ],
+    "_mock_sample_program_with_badput": [
+      "self",
+      "start_time"
+    ],
+    "test_basic_exclusion_reduces_productive_time": [
+      "self"
+    ],
+    "test_exclusion_masking_badput_event": [
+      "self"
+    ],
+    "test_exclusion_with_multiple_steps_and_badput": [
+      "self"
+    ],
+    "test_exclusion_during_disruption_recovery": [
+      "self"
+    ],
+    "test_exclusion_masking_training_prep": [
+      "self"
+    ],
+    "test_checkpoint_badput_skipped_for_uncompleted_step": [
+      "self"
+    ],
+    "test_checkpoint_save_on_compilation_step_not_double_subtracted": [
+      "self"
+    ],
+    "test_get_timestamp_from_log_entry_ignores_durations_and_nones": [
+      "self"
+    ],
+    "test_checkpoint_save_multi_worker_averaging_and_local_plus_persistent": [
+      "self"
+    ],
+    "test_multi_segment_rollback_to_earlier_step_than_previous_segment": [
+      "self"
+    ]
+  },
+  "LateEntriesTest": {
+    "setUp": [
+      "self"
+    ],
+    "_make_calculator": [
+      "self"
+    ],
+    "_step_time": [
+      "self",
+      "offset_seconds"
+    ],
+    "_record_steps": [
+      "self",
+      "steps_and_offsets"
+    ],
+    "_fetch": [
+      "self",
+      "calculator",
+      "query_time"
+    ],
+    "test_defaults": [
+      "self"
+    ],
+    "test_late_entry_is_read_once_and_cursor_does_not_move_backward": [
+      "self"
+    ],
+    "test_entries_inside_overlap_are_not_returned_twice": [
+      "self"
+    ],
+    "test_cached_entries_are_chronological_after_late_entries": [
+      "self"
+    ],
+    "test_timeline_without_cursor_is_read_again": [
+      "self"
+    ],
+    "test_read_lag_shifts_upper_bound": [
+      "self"
+    ],
+    "test_read_knobs_from_environment": [
+      "self"
+    ]
+  },
+  "IntervalLateEntriesTest": {
+    "setUp": [
+      "self"
+    ],
+    "_make_calculator": [
+      "self"
+    ],
+    "_step_time": [
+      "self",
+      "offset_seconds"
+    ],
+    "_record_steps": [
+      "self",
+      "steps_and_offsets"
+    ],
+    "_record_synchronous_save": [
+      "self",
+      "step",
+      "offset_seconds",
+      "duration"
+    ],
+    "_query": [
+      "self",
+      "start_offset",
+      "end_offset",
+      "calculator"
+    ],
+    "_window_step_counts": [
+      "self",
+      "calculator"
+    ],
+    "test_slide_reads_late_entry_once": [
+      "self"
+    ],
+    "test_jump_resets_known_ids_and_reads_window_again": [
+      "self"
+    ],
+    "test_read_lag_shifts_slide_upper_bound": [
+      "self"
+    ],
+    "test_window_entries_are_chronological_after_late_entries": [
+      "self"
+    ],
+    "_record_step_written_at": [
+      "self",
+      "step",
+      "offset_seconds",
+      "log_offset_seconds"
+    ],
+    "_read_window": [
+      "self",
+      "start_offset",
+      "end_offset",
+      "calculator"
+    ],
+    "test_full_read_and_slide_give_the_same_order": [
+      "self"
+    ],
+    "test_read_overlap_is_zero_without_a_cursor": [
+      "self"
+    ],
+    "test_alternating_window_sizes_read_late_entry_once": [
+      "self"
+    ]
+  },
+  "CustomSyncLookupTest": {
+    "test_lookup_returns_intervals_inside_window_in_original_order": [
+      "self"
+    ],
+    "test_lookup_matches_linear_scan": [
+      "self"
+    ]
+  },
+  "CheckpointRecorderTest": {
+    "setUp": [
+      "self"
+    ],
+    "_entries": [
+      "self"
+    ],
+    "test_save_entry_matches_the_orbax_shape": [
+      "self"
+    ],
+    "test_restore_entry_matches_the_orbax_shape": [
+      "self"
+    ],
+    "test_non_positive_durations_are_dropped": [
+      "self"
+    ],
+    "test_logging_disabled_writes_nothing": [
+      "self"
+    ],
+    "_run_job_with_saves": [
+      "self",
+      "saves_by_step",
+      "restore_secs"
+    ],
+    "test_recorded_entries_land_in_the_checkpoint_badput_buckets": [
+      "self"
+    ],
+    "test_saves_on_different_steps_are_summed": [
+      "self"
+    ],
+    "test_saves_on_the_same_step_are_averaged": [
+      "self"
+    ]
+  },
+  "GCPOptions": [],
+  "GoodputMonitor": [],
+  "MagicMock": [],
+  "MetricType": [],
+  "_TEST_UPLOAD_INTERVAL": [],
+  "GoodputMonitorTests": {
+    "setUp": [
+      "self"
+    ],
+    "_create_timeseries": [
+      "self",
+      "metric_type",
+      "labels",
+      "value"
+    ],
+    "_compare_calls_ignore_time_series": [
+      "self",
+      "expected_call",
+      "actual_call"
+    ],
+    "_setup_mock_goodput_monitor": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_goodput_monitor_init": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_goodput_monitor_env_overrides": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_goodput_monitor_min_step_time": [
+      "self",
+      "mock_calculator_cls",
+      "mock_summary_writer"
+    ],
+    "test_cumulative_goodput_query_uses_configured_ideal_step_time": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_goodput_monitor_passes_read_knobs": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_multiprocess_goodput_monitor_start_and_stop": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_process",
+      "mock_event",
+      "mock_final_goodput_upload"
+    ],
+    "test_multiprocess_goodput_monitor_start_and_stop_skip_final_flush": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_process",
+      "mock_event",
+      "mock_final_goodput_upload"
+    ],
+    "test_multiprocess_goodput_monitor_stop_override_skip_final_flush": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_process",
+      "mock_event",
+      "mock_final_goodput_upload"
+    ],
+    "test_final_flush_timeout_defaults_to_process_termination_timeout": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_worker_join_timeout_uses_final_flush_timeout_when_flushing": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_stop_goodput_uploader_joins_with_custom_final_flush_timeout": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_process",
+      "mock_event",
+      "mock_final_goodput_upload"
+    ],
+    "test_run_with_timeout_none_blocks_until_done": [
+      "self"
+    ],
+    "test_run_with_timeout_completes_in_time": [
+      "self"
+    ],
+    "test_run_with_timeout_abandons_slow_func": [
+      "self"
+    ],
+    "test_goodput_worker_performs_warm_final_flush_when_requested": [
+      "self",
+      "mock_create_calculator",
+      "mock_create_writer",
+      "mock_create_metrics_sender",
+      "mock_query_and_upload_once"
+    ],
+    "test_goodput_worker_skips_final_flush_when_not_requested": [
+      "self",
+      "mock_create_calculator",
+      "mock_create_writer",
+      "mock_create_metrics_sender",
+      "mock_query_and_upload_once"
+    ],
+    "test_goodput_worker_notices_termination_promptly_during_long_interval": [
+      "self",
+      "mock_create_calculator",
+      "mock_create_writer",
+      "mock_create_metrics_sender",
+      "mock_query_and_upload_once"
+    ],
+    "_patch_monitoring_clock": [
+      "self"
+    ],
+    "test_goodput_worker_final_flush_waits_until_job_end_entry_is_readable": [
+      "self",
+      "mock_create_calculator",
+      "mock_create_writer",
+      "mock_create_metrics_sender",
+      "mock_query_and_upload_once"
+    ],
+    "test_goodput_worker_final_flush_stops_waiting_for_job_end_at_budget": [
+      "self",
+      "mock_create_calculator",
+      "mock_create_writer",
+      "mock_create_metrics_sender",
+      "mock_query_and_upload_once"
+    ],
+    "test_goodput_worker_final_flush_does_not_wait_for_job_end_by_default": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_create_calculator",
+      "mock_create_writer",
+      "mock_create_metrics_sender",
+      "mock_query_and_upload_once"
+    ],
+    "test_wait_for_job_end_seconds_is_clamped_to_final_flush_timeout": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_final_goodput_query_and_upload_waits_for_job_end_entry": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_create_writer"
+    ],
+    "test_goodput_monitor_stop_without_start_uses_timeout_bounded_cold_flush": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_final_goodput_upload"
+    ],
+    "test_goodput_monitor_start_goodput_uploader_success": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_goodput_to_tensorboard"
+    ],
+    "test_goodput_monitor_start_goodput_uploader_failure": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_goodput_to_tensorboard"
+    ],
+    "test_goodput_monitor_start_badput_uploader_success": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_badput_to_tensorboard"
+    ],
+    "test_goodput_monitor_start_step_deviation_uploader_success": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_step_deviation_to_tensorboard"
+    ],
+    "test_goodput_monitor_start_step_deviation_uploader_failure": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer",
+      "mock_query_and_upload_step_deviation"
+    ],
+    "test_start_step_deviation_uploader_is_deprecated": [
+      "self"
+    ],
+    "_create_step_deviation_monitor": [
+      "self",
+      "cache_dir"
+    ],
+    "test_step_deviation_uploader_uses_separate_cache_dir": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_final_step_deviation_query_uses_separate_cache_dir": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_job_end_poll_uses_configured_ideal_step_time": [
+      "self"
+    ],
+    "test_send_goodput_metrics_to_gcp_success": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_send_goodput_metrics_to_gcp_exception": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_send_goodput_metrics_to_gcp_exclusion": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_send_interval_goodput_metrics_to_gcp": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_send_goodput_metrics_custom_sync_events": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_goodput_monitor_final_query_and_upload": [
+      "self",
+      "mock_final_goodput_query_and_upload",
+      "mock_final_step_deviation_query_and_upload",
+      "mock_final_interval_goodput_query_and_upload"
+    ],
+    "test_upload_goodput_metrics_includes_cluster_name": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ]
+  },
+  "_cloud_goodput": [],
+  "_g3": [],
+  "_g3_testing": [],
+  "_g3_pybase": [],
+  "_JOB_NAME": [],
+  "_LOGGER_NAME": [],
+  "MockEmergencyRestoreStepStatistics": {},
+  "CheckpointBadputCalculatorTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_checkpoint_badput_calculator_persistent_save_operation": [
+      "self"
+    ],
+    "test_checkpoint_badput_calculator_local_save_operation": [
+      "self"
+    ],
+    "test_checkpoint_badput_calculator_persistent_restore_operation": [
+      "self"
+    ],
+    "test_checkpoint_badput_calculator_local_restore_operation": [
+      "self"
+    ]
+  },
+  "_FakeDevice": {
+    "__init__": [
+      "self",
+      "skew"
+    ],
+    "event": [
+      "self"
+    ]
+  },
+  "_FakeEvent": {
+    "__init__": [
+      "self",
+      "device"
+    ],
+    "record": [
+      "self"
+    ],
+    "query": [
+      "self"
+    ],
+    "elapsed_time": [
+      "self",
+      "end"
+    ]
+  },
+  "_FakeRecorder": {
+    "__init__": [
+      "self"
+    ],
+    "record_step_start_time": [
+      "self",
+      "step",
+      "start_time"
+    ]
+  },
+  "StepClockTest": {
+    "setUp": [
+      "self"
+    ],
+    "_issue": [
+      "self",
+      "step",
+      "finish",
+      "last_step",
+      "issued_at"
+    ],
+    "test_completions_become_next_step_starts": [
+      "self"
+    ],
+    "test_host_run_ahead_records_in_order_as_events_complete": [
+      "self"
+    ],
+    "test_sawtooth_host_timestamps_become_even_device_steps": [
+      "self"
+    ],
+    "test_reference_point_taken_while_busy_is_placed_at_first_complete_poll": [
+      "self"
+    ],
+    "test_reference_point_while_idle_uses_record_time": [
+      "self"
+    ],
+    "test_later_reference_point_bounds_device_clock_drift": [
+      "self"
+    ],
+    "test_last_step_records_no_phantom_step": [
+      "self"
+    ],
+    "test_corrected_start_moves_save_past_queued_compute": [
+      "self"
+    ],
+    "test_starts_never_go_backwards": [
+      "self"
+    ],
+    "test_non_lead_rank_records_events_but_no_starts": [
+      "self"
+    ],
+    "test_backend_error_disables_clock_and_backfills_pending_steps": [
+      "self"
+    ],
+    "test_flush_waits_for_pending_events_and_times_out": [
+      "self"
+    ],
+    "test_step_issued_after_device_finished_starts_at_host_issue_time": [
+      "self"
+    ],
+    "test_host_bound_run_uses_host_issue_times": [
+      "self"
+    ],
+    "test_logging_step_keeps_the_host_sync_gap": [
+      "self"
+    ],
+    "test_recorded_times_are_utc_datetimes": [
+      "self"
+    ]
+  },
+  "ElasticGoodputMonitorTests": {
+    "setUp": [
+      "self"
+    ],
+    "_create_timeseries": [
+      "self",
+      "metric_type",
+      "labels",
+      "value"
+    ],
+    "_compare_timeseries_ignore_time": [
+      "self",
+      "expected_ts",
+      "actual_ts"
+    ],
+    "_compare_calls_ignore_time_series": [
+      "self",
+      "expected_call",
+      "actual_call"
+    ],
+    "_setup_mock_elastic_goodput_monitor": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_elastic_goodput_monitor_init": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_elastic_goodput_monitor_passes_read_knobs": [
+      "self",
+      "mock_logger_client",
+      "mock_summary_writer"
+    ],
+    "test_upload_goodput_metrics_to_gcm_elastic_badput": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_upload_goodput_metrics_to_gcm_slice_efficiency": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ],
+    "test_upload_interval_goodput_metrics_to_gcm_slice_efficiency": [
+      "self",
+      "mock_logging_client",
+      "mock_summary_writer",
+      "mock_metric_service_client"
+    ]
+  },
+  "TimeRange": [],
+  "ExclusionUtilsTest": {
+    "setUp": [
+      "self"
+    ],
+    "_make_interval": [
+      "self",
+      "start_offset_sec",
+      "end_offset_sec"
+    ],
+    "test_normalize_intervals_basic_merge": [
+      "self"
+    ],
+    "test_normalize_intervals_nested": [
+      "self"
+    ],
+    "test_normalize_intervals_touching": [
+      "self"
+    ],
+    "test_normalize_intervals_disjoint": [
+      "self"
+    ],
+    "test_normalize_intervals_unordered": [
+      "self"
+    ],
+    "test_normalize_intervals_invalid": [
+      "self"
+    ],
+    "test_normalize_intervals_empty": [
+      "self"
+    ],
+    "test_normalize_intervals_all_invalid": [
+      "self"
+    ],
+    "test_get_exclusion_overlap_full_coverage": [
+      "self"
+    ],
+    "test_get_exclusion_overlap_partial_start": [
+      "self"
+    ],
+    "test_get_exclusion_overlap_partial_end": [
+      "self"
+    ],
+    "test_get_exclusion_overlap_multiple_disjoint": [
+      "self"
+    ],
+    "test_get_exclusion_overlap_no_overlap": [
+      "self"
+    ],
+    "test_get_exclusion_overlap_float_precision": [
+      "self"
+    ]
+  },
+  "_STEP": [],
+  "_EVENT_TYPE": [],
+  "_DIRECTORY": [],
+  "_WAIT_FOR_PREV_DURATION_SECS": [],
+  "_CHECKPOINTER_SAVE_DURATION_SECS": [],
+  "_CHECKPOINTER_RESTORE_DURATION_SECS": [],
+  "_GET_OLD_STEPS_DURATION_SECS": [],
+  "_CHECKPOINT_MANAGER_SAVE_DURATION_SECS": [],
+  "_CHECKPOINT_MANAGER_RESTORE_DURATION_SECS": [],
+  "_BROADCAST_DURATION_SECS": [],
+  "OPERATION_TYPE_SAVE": [],
+  "OPERATION_TYPE_RESTORE": [],
+  "OPERATION_TYPE_EMERGENCY_RESTORE": [],
+  "OPERATION_TYPE_LOCAL": [],
+  "OPERATION_TYPE_PERSISTENT": [],
+  "OPERATION_TYPE_PERSISTENT_AND_LOCAL": [],
+  "_CLOUD_LOGGING_PAGE_SIZE": [],
+  "SaveCheckpointManagerVerticalStepStats": {},
+  "RestoreCheckpointManagerVerticalStepStats": {},
+  "SaveProcessedStep": {},
+  "RestoreProcessedStep": {},
+  "CheckpointLoggerOptions": {},
+  "CheckpointBadputCalculator": {
+    "__init__": [
+      "self",
+      "options"
+    ],
+    "read_entries": [
+      "self"
+    ],
+    "_is_local_operation": [
+      "self",
+      "step_stats"
+    ],
+    "is_valid_save_stats": [
+      "self",
+      "step_stats",
+      "operation_type"
+    ],
+    "is_valid_restore_stats": [
+      "self",
+      "step_stats",
+      "operation_type"
+    ],
+    "_save_statistics": [
+      "self",
+      "processed_step_stats"
+    ],
+    "_get_duration_stat": [
+      "step_stats",
+      "key"
+    ],
+    "calculate_save_operation_checkpoint_manager_blocking_time": [
+      "self",
+      "operation_type"
+    ],
+    "_restore_statistics": [
+      "self",
+      "processed_step_stats"
+    ],
+    "calculate_restore_operation_checkpoint_manager_blocking_time": [
+      "self",
+      "operation_type"
+    ]
+  },
+  "logger": [],
+  "_MS_PER_S": [],
+  "TimingEvent": {
+    "record": [
+      "self"
+    ],
+    "query": [
+      "self"
+    ],
+    "elapsed_time": [
+      "self",
+      "end"
+    ]
+  },
+  "StepStartRecorder": {
+    "record_step_start_time": [
+      "self",
+      "step",
+      "start_time"
+    ]
+  },
+  "StepClock": {
+    "__init__": [
+      "self",
+      "recorder",
+      "event_factory"
+    ],
+    "on_reference_point": [
+      "self"
+    ],
+    "on_step_start": [
+      "self",
+      "step",
+      "host_time"
+    ],
+    "on_step_end": [
+      "self",
+      "step"
+    ],
+    "poll": [
+      "self"
+    ],
+    "flush": [
+      "self",
+      "timeout_s"
+    ],
+    "completion_time": [
+      "self",
+      "step"
+    ],
+    "corrected_start": [
+      "self",
+      "host_start",
+      "last_issued_step"
+    ],
+    "pending": [
+      "self"
+    ],
+    "disabled": [
+      "self"
+    ],
+    "_maybe_adopt_anchor": [
+      "self"
+    ],
+    "_remember_completion": [
+      "self",
+      "step",
+      "done"
+    ],
+    "_record_start": [
+      "self",
+      "step",
+      "start"
+    ],
+    "_disable": [
+      "self",
+      "what",
+      "error"
+    ]
+  },
+  "get_extra_time_from_anomalous_steps": [],
+  "compute_baseline_step_time": [],
+  "RestartType": [],
+  "GoodputCache": [],
+  "StepInfo": [],
+  "UnproductiveTimeDict": [],
+  "WorkloadMetricDetails": [],
+  "IntervalWorkloadMetricDetails": [],
+  "_STEP_COUNT": [],
+  "_STEP_START_TIME": [],
+  "_JOB_START_TIME": [],
+  "_JOB_END_TIME": [],
+  "_TPU_INIT_START_TIME": [],
+  "_TPU_INIT_END_TIME": [],
+  "_TRAINING_PREPARATION_START_TIME": [],
+  "_TRAINING_PREPARATION_END_TIME": [],
+  "_DATA_LOADING_START_TIME": [],
+  "_DATA_LOADING_END_TIME": [],
+  "_CUSTOM_BADPUT_EVENT_TYPE": [],
+  "_CUSTOM_BADPUT_EVENT_START_TIME": [],
+  "_CUSTOM_BADPUT_EVENT_END_TIME": [],
+  "_STARTUP_COMPILATION_WINDOW": [],
+  "_CLOUD_LOGGING_DEFAULT_RETENTION": [],
+  "DEFAULT_READ_OVERLAP_SECONDS": [],
+  "DEFAULT_READ_LAG_SECONDS": [],
+  "_READ_OVERLAP_SECONDS_ENV": [],
+  "_READ_LAG_SECONDS_ENV": [],
+  "_seconds_from_env": [
+    "name",
+    "default"
+  ],
+  "_custom_sync_lookup": [
+    "intervals"
+  ],
+  "_opt_float": [
+    "value"
+  ],
+  "GoodputRecorder": {
+    "__init__": [
+      "self",
+      "job_name",
+      "logger_name",
+      "logging_enabled",
+      "cloud_logger"
+    ],
+    "flush": [
+      "self",
+      "timeout_s"
+    ],
+    "record_step_start_time": [
+      "self",
+      "step",
+      "start_time"
+    ],
+    "record_checkpoint_save_stats": [
+      "self"
+    ],
+    "record_checkpoint_restore_stats": [
+      "self"
+    ],
+    "record_job_start_time": [
+      "self",
+      "start_time"
+    ],
+    "record_job_end_time": [
+      "self",
+      "end_time"
+    ],
+    "record_tpu_init_start_time": [
+      "self",
+      "start_time"
+    ],
+    "record_tpu_init_end_time": [
+      "self",
+      "end_time"
+    ],
+    "record_training_preparation_start_time": [
+      "self",
+      "start_time"
+    ],
+    "record_training_preparation_end_time": [
+      "self",
+      "end_time"
+    ],
+    "record_data_loading_start_time": [
+      "self",
+      "start_time"
+    ],
+    "record_data_loading_end_time": [
+      "self",
+      "end_time"
+    ],
+    "record_custom_badput_event_start_time": [
+      "self",
+      "start_time",
+      "custom_badput_event_type"
+    ],
+    "record_custom_badput_event_end_time": [
+      "self",
+      "end_time",
+      "custom_badput_event_type"
+    ]
+  },
+  "GoodputCalculator": {
+    "__init__": [
+      "self",
+      "job_name",
+      "logger_name",
+      "cloud_logger",
+      "using_pathways",
+      "max_logs_retention_period",
+      "gcs_path",
+      "cache_dir"
+    ],
+    "sync_to_gcs": [
+      "self"
+    ],
+    "has_job_end_entry": [
+      "self"
+    ],
+    "_get_total_productive_and_unproductive_time": [
+      "self",
+      "new_entries"
+    ],
+    "_get_cached_productive_and_unproductive_time": [
+      "self"
+    ],
+    "_accumulate_unproductive_time": [
+      "self",
+      "segment_unproductive_time",
+      "total_unproductive_time"
+    ],
+    "_extract_custom_sync_intervals": [
+      "self",
+      "entries"
+    ],
+    "_get_restart_event": [
+      "self",
+      "payload"
+    ],
+    "_extract_checkpoint_save_events": [
+      "self",
+      "entries"
+    ],
+    "_get_checkpoint_save_by_type_in_window": [
+      "save_events",
+      "step_num",
+      "window_start_time",
+      "window_end_time"
+    ],
+    "_get_checkpoint_save_duration_in_window": [
+      "cls",
+      "save_events",
+      "step_num",
+      "window_start_time",
+      "window_end_time"
+    ],
+    "_extract_restore_intervals": [
+      "entries"
+    ],
+    "_total_overlap": [
+      "intervals",
+      "other_intervals"
+    ],
+    "_subtract_intervals": [
+      "intervals",
+      "other_intervals"
+    ],
+    "_compute_segment_startup_overhead": [
+      "self",
+      "step_times",
+      "min_step"
+    ],
+    "_estimate_sequential_restart_step_time": [
+      "self",
+      "prev_step",
+      "segment_productive_time",
+      "num_completed_steps"
+    ],
+    "_compute_salvaged_historical_time": [
+      "self",
+      "disrupted_segment_min_step",
+      "resume_step",
+      "completed_productive_steps"
+    ],
+    "_compute_remaining_checkpoint_save_badput": [
+      "save_events",
+      "completed_productive_steps",
+      "deducted_save_keys"
+    ],
+    "_get_current_productive_and_unproductive_time": [
+      "self",
+      "interval_query"
+    ],
+    "_get_total_job_time": [
+      "self",
+      "query_time"
+    ],
+    "_fetch_new_entries": [
+      "self",
+      "query_time"
+    ],
+    "_get_interval_log_entries": [
+      "self",
+      "start_time",
+      "end_time"
+    ],
+    "_reset_interval_cache": [
+      "self"
+    ],
+    "_interval_read_overlap_seconds": [
+      "self"
+    ],
+    "_advance_interval_cursor": [
+      "self",
+      "cursor",
+      "entry_ids"
+    ],
+    "_sanitize_unproductive_times": [
+      "self",
+      "unproductive_times",
+      "max_allowed"
+    ],
+    "_calculate_total_flat_unproductive_time": [
+      "self",
+      "unproductive_time_dict"
+    ],
+    "_compute_other_unproductive_time": [
+      "self",
+      "total_job_time",
+      "productive_training_time",
+      "unproductive_time_dict"
+    ],
+    "_get_total_job_time_from_interval": [
+      "self",
+      "start_interval",
+      "end_interval"
+    ],
+    "get_job_goodput": [
+      "self",
+      "include_badput_breakdown",
+      "configured_ideal_step_time"
+    ],
+    "get_job_goodput_interval": [
+      "self",
+      "interval_start",
+      "interval_end"
+    ],
+    "_compute_job_goodput_interval_metrics": [
+      "self",
+      "interval_start",
+      "interval_end"
+    ],
+    "_get_step_times": [
+      "self",
+      "entries"
+    ],
+    "_contains_step_entries": [
+      "self",
+      "entries"
+    ],
+    "_compute_step_info_and_update_cache": [
+      "self",
+      "new_entries",
+      "configured_ideal_step_time"
+    ],
+    "get_step_deviation": [
+      "self",
+      "configured_ideal_step_time"
+    ],
+    "_get_job_badput_breakdown": [
+      "self",
+      "total_unproductive_time",
+      "total_job_time"
+    ],
+    "get_job_goodput_details": [
+      "self"
+    ],
+    "get_interval_metric_details": [
+      "self",
+      "interval_start",
+      "interval_end"
+    ]
+  },
+  "Enum": [],
+  "_ACTIVE_SLICES": [],
+  "_TOTAL_SLICES": [],
+  "_AVAILABLE_SLICES": [],
+  "_ELASTIC_SLICE_COUNTS_TIMESTAMP": [],
+  "_ELASTIC_WAIT_EVENT_TYPE": [],
+  "_ELASTIC_WAIT_START_TIME": [],
+  "_ELASTIC_WAIT_END_TIME": [],
+  "_ELASTIC_REINIT_START_TIME": [],
+  "_ELASTIC_REINIT_END_TIME": [],
+  "ElasticGoodputRecorder": {
+    "record_elastic_slice_counts": [
+      "self",
+      "active_slices",
+      "total_slices",
+      "available_slices",
+      "timestamp"
+    ],
+    "record_elastic_wait_start_time": [
+      "self",
+      "event_type",
+      "start_time"
+    ],
+    "record_elastic_wait_end_time": [
+      "self",
+      "event_type",
+      "end_time"
+    ],
+    "record_elastic_reinit_start_time": [
+      "self",
+      "start_time"
+    ],
+    "record_elastic_reinit_end_time": [
+      "self",
+      "end_time"
+    ]
+  },
+  "ElasticGoodputCalculator": {
+    "_extract_elastic_wait_intervals": [
+      "entries"
+    ],
+    "_extract_elastic_reinit_intervals": [
+      "entries"
+    ],
+    "_extract_init_intervals": [
+      "entries"
+    ],
+    "_extract_slice_count_entries": [
+      "entries"
+    ],
+    "_compute_time_weighted_efficiency": [
+      "slice_records",
+      "interval_start_ts",
+      "interval_end_ts"
+    ],
+    "_get_restart_event": [
+      "self",
+      "payload"
+    ],
+    "_get_current_productive_and_unproductive_time": [
+      "self",
+      "interval_query"
+    ],
+    "_get_job_badput_breakdown": [
+      "self",
+      "total_unproductive_time",
+      "total_job_time"
+    ],
+    "get_interval_metric_details": [
+      "self",
+      "interval_start",
+      "interval_end"
+    ],
+    "get_job_goodput_details": [
+      "self"
+    ]
+  },
+  "Retry": [],
+  "_TIMESTAMP_SUFFIXES": [],
+  "_METADATA_SERVER_URL": [],
+  "_METADATA_HEADERS": [],
+  "MACHINE_TYPE_TO_ACCELERATOR_TYPE_MAPPING": [],
+  "ElasticWorkloadMetricDetails": {},
+  "ElasticIntervalWorkloadMetricDetails": {},
+  "ACTIVITY_EXCLUSION_LIST": [],
+  "MonitoringWindowType": {
+    "CUMULATIVE": [],
+    "INTERVAL": []
+  },
+  "_DEFAULT_RECENT_WINDOW_SIZE": [],
+  "_DEFAULT_BASELINE_WINDOW_SIZE": [],
+  "_DEFAULT_SPIKE_PERCENTILE": [],
+  "compute_percentile": [
+    "values",
+    "percentile"
+  ],
+  "compute_step_deviation_from_baseline": [
+    "step_time_deviation",
+    "mode",
+    "recent_window_size",
+    "baseline_window_size",
+    "spike_percentile"
+  ],
+  "get_anomalous_and_normal_step_times": [
+    "step_times"
+  ],
+  "sort_chronologically": [
+    "entries"
+  ],
+  "get_gcp_metadata": [
+    "category",
+    "attribute",
+    "timeout",
+    "retries"
+  ],
+  "get_gcp_project_id": [],
+  "get_node_zone": [],
+  "get_accelerator_type": [],
+  "get_cluster_name": [],
+  "ElasticGoodputMonitor": {
+    "__init__": [
+      "self",
+      "job_name",
+      "logger_name",
+      "tensorboard_dir",
+      "upload_interval",
+      "monitoring_enabled",
+      "include_badput_breakdown",
+      "include_step_deviation",
+      "include_slice_efficiency",
+      "configured_ideal_step_time",
+      "step_deviation_interval_seconds",
+      "gcp_options",
+      "skip_final_flush",
+      "final_flush_timeout_seconds",
+      "gcs_sync_interval_seconds",
+      "cache_dir",
+      "max_logs_retention_period",
+      "read_overlap_seconds",
+      "read_lag_seconds"
+    ]
+  },
+  "_TENSORBOARD_GCS_SUBDIR": [],
+  "_TENSORBOARD_GOODPUT_LABEL": [],
+  "_TENSORBOARD_BADPUT_LABEL": [],
+  "_TENSORBOARD_STEP_DEVIATION_LABEL": [],
+  "_STEP_DEVIATION_CACHE_SUBDIR": [],
+  "_PROCESS_TERMINATION_TIMEOUT_SECONDS": [],
+  "_JOB_END_POLL_INTERVAL_SECONDS": [],
+  "_query_and_upload_goodput_once": [
+    "calculator",
+    "summary_writer",
+    "metrics_sender",
+    "config",
+    "pid"
+  ],
+  "_wait_for_job_end_entry": [
+    "calculator",
+    "config",
+    "pid"
+  ],
+  "_goodput_worker": [
+    "config",
+    "termination_event",
+    "final_flush_event"
+  ],
+  "_query_and_upload_step_deviation_once": [
+    "calculator",
+    "summary_writer",
+    "metrics_sender",
+    "config",
+    "pid"
+  ],
+  "_step_deviation_worker": [
+    "config",
+    "termination_event",
+    "final_flush_event"
+  ],
+  "_rolling_window_worker": [
+    "config",
+    "termination_event",
+    "final_flush_event"
+  ],
+  "_run_with_timeout": [
+    "func",
+    "timeout_seconds",
+    "description"
+  ],
+  "_create_goodput_calculator": [
+    "config"
+  ],
+  "_create_gcp_metrics_sender": [
+    "config"
+  ],
+  "_create_tensorboard_writer": [
+    "config"
+  ],
+  "_log_tensorboard_scalars": [
+    "summary_writer",
+    "label_prefix",
+    "data",
+    "step"
+  ],
+  "_upload_goodput_metrics_to_tensorboard": [
+    "summary_writer",
+    "job_goodput",
+    "badput_breakdown",
+    "last_step",
+    "include_badput_breakdown"
+  ],
+  "_flatten_badput_dict": [
+    "badput_time_dict"
+  ],
+  "_upload_goodput_metrics_to_gcm": [
+    "metrics_sender",
+    "goodput_details",
+    "config"
+  ],
+  "_write_step_deviation_to_tensorboard": [
+    "summary_writer",
+    "step_deviation"
+  ],
+  "_send_step_deviation_metric_to_gcp": [
+    "metrics_sender",
+    "step_deviations",
+    "config"
+  ],
+  "_upload_interval_goodput_metrics_to_gcm": [
+    "metrics_sender",
+    "interval_metric_details",
+    "config"
+  ],
+  "GoodputExclusion": {
+    "_fetch_new_entries": [
+      "self",
+      "query_time"
+    ],
+    "_get_total_job_time": [
+      "self",
+      "query_time"
+    ],
+    "_get_job_badput_breakdown": [
+      "self",
+      "unproductive_time",
+      "total_time"
+    ],
+    "_extract_custom_sync_intervals": [
+      "self",
+      "entries"
+    ],
+    "_accumulate_unproductive_time": [
+      "self",
+      "source",
+      "target"
+    ],
+    "_sanitize_unproductive_times": [
+      "self",
+      "unproductive_time",
+      "total_time"
+    ],
+    "_compute_other_unproductive_time": [
+      "self",
+      "total_time",
+      "productive_time",
+      "unproductive_time"
+    ],
+    "get_job_goodput_with_exclusions": [
+      "self",
+      "exclusion_intervals",
+      "include_badput_breakdown",
+      "configured_ideal_step_time"
+    ],
+    "_calculate_adjusted_delta": [
+      "self",
+      "start",
+      "end",
+      "exclusion_intervals_ts"
+    ],
+    "_compute_step_info_with_exclusions": [
+      "self",
+      "adjusted_step_times_map",
+      "configured_ideal_step_time"
+    ],
+    "_get_exclusion_adjusted_metrics": [
+      "self",
+      "entries",
+      "exclusion_intervals_ts"
+    ],
+    "_process_segment_with_exclusions": [
+      "self",
+      "step_start_data",
+      "curr_step",
+      "entries",
+      "exclusion_intervals_ts"
+    ]
+  },
+  "_LAST_ENTRY_TIMESTAMP": [],
+  "_LAST_ENTRY_ID": [],
+  "_RECENT_ENTRY_IDS": [],
+  "_RECENT_ENTRY_IDS_SINCE": [],
+  "_parse_timestamp": [
+    "value"
+  ],
+  "normalize_intervals": [
+    "intervals"
+  ],
+  "get_exclusion_overlap": [
+    "start",
+    "end",
+    "exclusions"
+  ],
+  "EventType": {
+    "STEP_BLOCK": [],
+    "PRODUCTIVE_STEPS": [],
+    "WASTED_PROGRESS": [],
+    "STARTUP": [],
+    "TPU_INIT": [],
+    "TRAINING_PREP": [],
+    "DATA_LOADING": [],
+    "INTERRUPTION": [],
+    "CUSTOM": [],
+    "CHECKPOINT_SAVE": [],
+    "CHECKPOINT_RESTORE": [],
+    "SNAPSHOT_SAVE": [],
+    "ELASTIC_SCALE_UP": [],
+    "ELASTIC_SLICE_DOWN": [],
+    "ELASTIC_REINIT": [],
+    "AOT_COMPILE": [],
+    "JIT_COMPILE": [],
+    "LOST_PROGRESS": []
+  },
+  "SegmentStyle": {},
+  "Segment": {
+    "duration_s": [
+      "self"
+    ]
+  },
+  "_subtract_intervals": [
+    "window_start",
+    "window_end",
+    "excludes"
+  ],
+  "_step_end": [
+    "pairs",
+    "i",
+    "last_end"
+  ],
+  "build_timeline": [
+    "parsed"
+  ],
+  "PhaseGroup": {},
+  "_SPEC_KEYS": [],
+  "_CONFIG_KEYS": [],
+  "_DEFAULT_KEYS": [],
+  "_GROUP_KEYS": [],
+  "_SHAPE_RE": [],
+  "_NOTE_MARKERS": [],
+  "_FONT": [],
+  "_DEFAULT_TITLE": [],
+  "_DEFAULT_SUBTITLE": [],
+  "_TOOL_NAME": [],
+  "_MIN_VALUE_LABEL_FRACTION": [],
+  "_MIN_SHARE_LABEL_PCT": [],
+  "parse_shape": [
+    "workload_id"
+  ],
+  "_SCALE_RE": [],
+  "_shape_size": [
+    "shape"
+  ],
+  "shape_chips": [
+    "shape"
+  ],
+  "format_scale_chips": [
+    "shape"
+  ],
+  "format_chips": [
+    "chips"
+  ],
+  "JobSetInfo": {
+    "shape": [
+      "self"
+    ],
+    "describe": [
+      "self"
+    ]
+  },
+  "WorkloadSpec": {
+    "from_dict": [
+      "cls",
+      "d"
+    ]
+  },
+  "GroupInfo": {
+    "from_item": [
+      "cls",
+      "item"
+    ]
+  },
+  "ComparisonConfig": {},
+  "_name_key": [
+    "text"
+  ],
+  "_check_baselines": [
+    "members"
+  ],
+  "config_from_dict": [
+    "raw",
+    "base_dir"
+  ],
+  "load_config": [
+    "path"
+  ],
+  "read_entries_file": [
+    "path"
+  ],
+  "display_name": [
+    "spec"
+  ],
+  "_is_deadline_error": [
+    "e"
+  ],
+  "_T": [],
+  "_with_quota_retries": [
+    "workload_id",
+    "fetch"
+  ],
+  "load_entries": [
+    "spec",
+    "project_id",
+    "cache_dir",
+    "refresh"
+  ],
+  "_parse_time": [
+    "value"
+  ],
+  "_cached_entries": [
+    "cached",
+    "query"
+  ],
+  "_read_before_end": [
+    "cached",
+    "query"
+  ],
+  "_read_json": [
+    "path"
+  ],
+  "_read_cache": [
+    "path",
+    "query"
+  ],
+  "_write_cache": [
+    "path",
+    "data"
+  ],
+  "_TPU_RESOURCE": [],
+  "_TPU_ACCELERATOR_SELECTOR": [],
+  "_MODEL_NAME_RE": [],
+  "_JOBSET_LOOKBACK": [],
+  "_JOBSET_SLACK": [],
+  "_number": [
+    "value"
+  ],
+  "_container_text": [
+    "container"
+  ],
+  "parse_jobset_request": [
+    "proto"
+  ],
+  "_first_event_time": [
+    "entries"
+  ],
+  "load_jobset": [
+    "spec",
+    "project_id",
+    "first_event",
+    "cache_dir",
+    "refresh"
+  ],
+  "_same_shape": [
+    "a",
+    "b"
+  ],
+  "_model_key": [
+    "model"
+  ],
+  "jobset_warnings": [
+    "spec",
+    "jobset"
+  ],
+  "LoadedWorkload": {},
+  "_load_error": [
+    "e"
+  ],
+  "_lookup_jobset": [
+    "spec",
+    "project_id",
+    "entries",
+    "cache_dir",
+    "refresh"
+  ],
+  "load_workloads": [
+    "specs",
+    "project_id",
+    "cache_dir",
+    "max_parallel",
+    "jobset_lookup",
+    "refresh"
+  ],
+  "WorkloadSummary": {
+    "num_incidents": [
+      "self"
+    ],
+    "mean_mttr_s": [
+      "self"
+    ],
+    "mean_time_to_recover_s": [
+      "self"
+    ],
+    "mean_lost_progress_s": [
+      "self"
+    ],
+    "baseline_step_time_s": [
+      "self"
+    ],
+    "phase_mean_s": [
+      "self",
+      "phase"
+    ],
+    "group_mean_s": [
+      "self",
+      "group"
+    ],
+    "group_share_pct": [
+      "self",
+      "group"
+    ]
+  },
+  "_NO_STEPS_NOTE": [],
+  "_has_steps": [
+    "segments"
+  ],
+  "summarize_workload": [
+    "entries",
+    "spec",
+    "jobset"
+  ],
+  "_fmt_duration": [
+    "seconds"
+  ],
+  "_fmt_goodput": [
+    "summary"
+  ],
+  "_fmt_mtbi": [
+    "summary"
+  ],
+  "_pick_unit": [
+    "max_seconds"
+  ],
+  "_note_markers": [
+    "summaries"
+  ],
+  "_esc": [
+    "text"
+  ],
+  "_HOVER_MUTED": [],
+  "_HOVER_RULE": [],
+  "_group_hover": [
+    "summary",
+    "group"
+  ],
+  "_row_label": [
+    "title",
+    "subline_parts"
+  ],
+  "build_comparison_figure": [
+    "summaries",
+    "title",
+    "subtitle",
+    "width"
+  ],
+  "SummaryGroup": {},
+  "_OTHER_GROUP": [],
+  "_pick_baseline": [
+    "summaries"
+  ],
+  "_baseline_note": [
+    "group"
+  ],
+  "check_baselines": [
+    "summaries"
+  ],
+  "group_summaries": [
+    "summaries",
+    "groups"
+  ],
+  "_GOODPUT_GREEN": [],
+  "_GOODPUT_YELLOW": [],
+  "_CHANGE_PCT": [],
+  "_GREEN": [],
+  "_RED": [],
+  "_GRAY": [],
+  "_goodput_class": [
+    "pct"
+  ],
+  "_pct_change": [
+    "value",
+    "base"
+  ],
+  "_change_class": [
+    "value",
+    "base"
+  ],
+  "_compares_recovery": [
+    "s",
+    "base"
+  ],
+  "_mttr_class": [
+    "s",
+    "base"
+  ],
+  "_delta_html": [
+    "value",
+    "base",
+    "points"
+  ],
+  "_phase_share_html": [
+    "s"
+  ],
+  "_mttr_ratio_html": [
+    "s",
+    "base"
+  ],
+  "_bottleneck_html": [
+    "s",
+    "base"
+  ],
+  "_scale_range": [
+    "summaries"
+  ],
+  "_group_row_text": [
+    "group"
+  ],
+  "_TABLE_COLUMNS": [],
+  "_summary_row_html": [
+    "s",
+    "group",
+    "marker",
+    "show_model_column"
+  ],
+  "_summary_table_html": [
+    "groups",
+    "markers_by_id"
+  ],
+  "_workload_header_cells": [
+    "summaries",
+    "markers"
+  ],
+  "_value_cell": [
+    "s",
+    "mean_s"
+  ],
+  "_total_row": [
+    "summaries",
+    "label"
+  ],
+  "_group_table_html": [
+    "summaries",
+    "markers"
+  ],
+  "_phase_table_html": [
+    "summaries",
+    "markers"
+  ],
+  "_legend_bar_html": [],
+  "_footnotes_html": [
+    "summaries",
+    "markers"
+  ],
+  "_notes_html": [
+    "summaries",
+    "markers"
+  ],
+  "_CSS": [],
+  "_PAGE_TEMPLATE": [],
+  "_section_heading": [
+    "section_id",
+    "title",
+    "text"
+  ],
+  "_chart_html": [
+    "group",
+    "title",
+    "subtitle",
+    "markers_by_id",
+    "include_plotlyjs"
+  ],
+  "to_comparison_html": [
+    "summaries",
+    "title",
+    "subtitle",
+    "description",
+    "groups",
+    "include_plotlyjs"
+  ],
+  "output_file": [
+    "path",
+    "default_name"
+  ],
+  "to_comparison_html_file": [
+    "summaries",
+    "path",
+    "title",
+    "subtitle",
+    "description",
+    "groups"
+  ],
+  "csv_rows": [
+    "summaries",
+    "groups"
+  ],
+  "to_csv_file": [
+    "summaries",
+    "path",
+    "groups"
+  ],
+  "format_text_table": [
+    "summaries"
+  ],
+  "_EPOCH": [],
+  "_as_utc": [
+    "t"
+  ],
+  "_is_elastic_workload": [
+    "entries"
+  ],
+  "_reconstruct_from_dataframe": [
+    "df"
+  ],
+  "_DURATION_SUFFIXES": [],
+  "_find_min_max_timestamps": [
+    "entries"
+  ],
+  "to_raw_entries": [
+    "entries"
+  ],
+  "calculate_goodput_metrics": [
+    "entries",
+    "job_name"
+  ],
+  "stepping_windows": [
+    "segments"
+  ],
+  "calculate_timeline_metrics": [
+    "segments"
+  ],
+  "RECOVERY_PHASE_ORDER": [],
+  "RECOVERY_PHASE_LABELS": [],
+  "RecoveryIncident": {},
+  "RecoverySummaryStats": {},
+  "_overlap_duration": [
+    "intervals",
+    "window_start",
+    "window_end"
+  ],
+  "_overlap_between_interval_lists": [
+    "list_a",
+    "list_b",
+    "window_start",
+    "window_end"
+  ],
+  "extract_recovery_incidents": [
+    "entries",
+    "segments"
+  ],
+  "JOB_START": [],
+  "JOB_END": [],
+  "STEP_COUNT": [],
+  "STEP_START": [],
+  "TPU_INIT_START": [],
+  "TPU_INIT_END": [],
+  "TRAINING_PREP_START": [],
+  "TRAINING_PREP_END": [],
+  "DATA_LOADING_START": [],
+  "DATA_LOADING_END": [],
+  "CUSTOM_TYPE": [],
+  "CUSTOM_START": [],
+  "CUSTOM_END": [],
+  "CKPT_RESTORE_START": [],
+  "CKPT_RESTORE_DUR": [],
+  "CKPT_SAVE_START": [],
+  "CKPT_SAVE_DUR": [],
+  "EXPLICIT_CKPT_RESTORE_START": [],
+  "EXPLICIT_CKPT_RESTORE_END": [],
+  "JOB_DISRUPTION": [],
+  "DATA_ITERATOR_INIT_START": [],
+  "DATA_ITERATOR_INIT_END": [],
+  "COMPILATION_START": [],
+  "COMPILATION_END": [],
+  "SNAPSHOT_RESTORE_CUSTOM_TYPE": [],
+  "SNAPSHOT_SAVE_CUSTOM_TYPE": [],
+  "DATA_ITERATOR_INIT_CUSTOM_TYPE": [],
+  "ELASTIC_WAIT_TYPE": [],
+  "ELASTIC_WAIT_START": [],
+  "ELASTIC_WAIT_END": [],
+  "ELASTIC_REINIT_START": [],
+  "ELASTIC_REINIT_END": [],
+  "ELASTIC_SLICE_COUNTS_TS": [],
+  "ACTIVE_SLICES": [],
+  "AVAILABLE_SLICES": [],
+  "TOTAL_SLICES": [],
+  "ParsedLogs": {},
+  "safe_float": [
+    "val"
+  ],
+  "parse_entries": [
+    "entries"
+  ],
+  "_SINGLE_RUN": [],
+  "_CHECKPOINT_ONLY": [],
+  "_recovery_entries": [
+    "scale"
+  ],
+  "_EXPECTED_GROUP_MEANS": [],
+  "_GROUP": [],
+  "_container": [
+    "name",
+    "args",
+    "tpu"
+  ],
+  "_replicated_job": [
+    "name",
+    "replicas",
+    "parallelism",
+    "containers",
+    "accelerator"
+  ],
+  "_jobset_create": [
+    "name"
+  ],
+  "_PATHWAYS_CREATE": [],
+  "PhaseGroupTest": {
+    "test_groups_cover_every_phase_once": [
+      "self"
+    ]
+  },
+  "SpecTest": {
+    "test_parse_shape": [
+      "self"
+    ],
+    "test_config_from_dict": [
+      "self"
+    ],
+    "test_config_errors": [
+      "self"
+    ],
+    "test_timeline_url_is_relative_or_http": [
+      "self"
+    ],
+    "test_format_scale_chips": [
+      "self"
+    ],
+    "test_config_model_group_and_baseline": [
+      "self"
+    ],
+    "test_baseline_errors": [
+      "self"
+    ],
+    "test_load_config_resolves_entries_path": [
+      "self"
+    ]
+  },
+  "_timed": [
+    "entries",
+    "start"
+  ],
+  "LoadEntriesTest": {
+    "test_entries_path": [
+      "self"
+    ],
+    "test_fetch_uses_cache_for_same_query": [
+      "self"
+    ],
+    "test_workload_id_is_checked_before_the_cache_is_read": [
+      "self"
+    ],
+    "test_unreadable_cache_is_fetched_again": [
+      "self"
+    ],
+    "test_cache_write_failure_keeps_entries": [
+      "self"
+    ],
+    "test_cache_covers_narrower_time_range": [
+      "self"
+    ],
+    "test_refresh_fetches_again": [
+      "self"
+    ],
+    "test_empty_result_is_cached": [
+      "self"
+    ],
+    "test_cache_without_timestamps": [
+      "self"
+    ],
+    "test_note_when_cache_was_read_before_end_of_range": [
+      "self"
+    ]
+  },
+  "LoadWorkloadsTest": {
+    "test_workloads_are_fetched_in_parallel": [
+      "self"
+    ],
+    "test_failures_only_skip_their_workload": [
+      "self"
+    ]
+  },
+  "JobSetTest": {
+    "test_pathways_jobset": [
+      "self"
+    ],
+    "test_mcjax_jobset": [
+      "self"
+    ],
+    "test_model_name_is_a_whole_key": [
+      "self"
+    ],
+    "test_unknown_scale": [
+      "self"
+    ],
+    "test_jobset_warnings": [
+      "self"
+    ],
+    "test_first_event_time": [
+      "self"
+    ],
+    "test_load_jobset_window_and_cache": [
+      "self"
+    ],
+    "test_load_workloads_looks_up_jobsets": [
+      "self"
+    ],
+    "test_load_jobset_retries_quota_errors": [
+      "self"
+    ],
+    "test_refresh_reads_logs_and_jobsets_again": [
+      "self"
+    ]
+  },
+  "SummaryTest": {
+    "test_summarize_workload": [
+      "self"
+    ],
+    "test_summarize_workload_does_not_mutate_entries": [
+      "self"
+    ],
+    "test_summarize_workload_without_incidents": [
+      "self"
+    ],
+    "test_goodput_unavailable": [
+      "self"
+    ],
+    "test_summarize_workload_without_steps": [
+      "self"
+    ],
+    "test_model_scale_and_group_from_jobset": [
+      "self"
+    ]
+  },
+  "RenderTest": {
+    "setUp": [
+      "self"
+    ],
+    "test_scaled_workload_doubles_every_group": [
+      "self"
+    ],
+    "test_group_summaries": [
+      "self"
+    ],
+    "test_group_row_text": [
+      "self"
+    ],
+    "test_scale_range": [
+      "self"
+    ],
+    "test_color_classes": [
+      "self"
+    ],
+    "test_delta_html": [
+      "self"
+    ],
+    "test_default_baseline": [
+      "self"
+    ],
+    "test_baseline_override": [
+      "self"
+    ],
+    "test_more_than_one_baseline_per_group": [
+      "self"
+    ],
+    "test_baseline_note": [
+      "self"
+    ],
+    "test_baseline_without_data_stays_baseline": [
+      "self"
+    ],
+    "test_comparison_figure": [
+      "self"
+    ],
+    "test_figure_uses_seconds_for_short_recoveries": [
+      "self"
+    ],
+    "test_comparison_html": [
+      "self"
+    ],
+    "test_comparison_html_without_groups": [
+      "self"
+    ],
+    "test_long_workload_id_can_wrap": [
+      "self"
+    ],
+    "test_csv": [
+      "self"
+    ],
+    "test_text_table": [
+      "self"
+    ],
+    "test_output_file": [
+      "self"
+    ]
+  },
+  "_WORKLOAD_ID_RE": [],
+  "QUOTA_RETRY_WAITS_S": [],
+  "_NO_DIAGNOSTIC_FILTER": [],
+  "check_workload_id": [
+    "workload_id"
+  ],
+  "is_quota_error": [
+    "e"
+  ],
+  "list_workloads": [
+    "project_id",
+    "credentials"
+  ],
+  "fetch_log_entries": [
+    "project_id",
+    "workload_id",
+    "start_time",
+    "end_time",
+    "credentials"
+  ],
+  "_list_page": [
+    "client",
+    "request",
+    "workload_id",
+    "page_number"
+  ],
+  "fetch_logs": [
+    "project_id",
+    "workload_id",
+    "start_time",
+    "end_time",
+    "credentials"
+  ],
+  "_utc": [
+    "t"
+  ],
+  "fetch_jobset_create": [
+    "project_id",
+    "workload_id",
+    "start_time",
+    "end_time",
+    "credentials"
+  ],
+  "fetch_all_logs": [
+    "project_id",
+    "start_time",
+    "end_time",
+    "credentials"
+  ],
+  "MAX_STEP_DELTA_S": [],
+  "MIN_STEPS_FOR_EXPECTED": [],
+  "SliceCounts": [],
+  "StepDelta": {
+    "end": [
+      "self"
+    ]
+  },
+  "consecutive_step_deltas": [
+    "steps"
+  ],
+  "lower_median": [
+    "values"
+  ],
+  "Baseline": {
+    "__init__": [
+      "self",
+      "steps",
+      "slice_counts"
+    ],
+    "_in_effect": [
+      "self",
+      "start",
+      "end"
+    ],
+    "_steady_slices": [
+      "self",
+      "start",
+      "end"
+    ],
+    "full_capacity": [
+      "self",
+      "start",
+      "end"
+    ],
+    "slices": [
+      "self",
+      "start",
+      "end"
+    ],
+    "expected_s": [
+      "self",
+      "start",
+      "end"
+    ]
+  },
+  "baseline_step_time": [
+    "steps",
+    "slice_counts"
+  ],
+  "overlapping": [
+    "intervals",
+    "deltas"
+  ],
+  "_FALLBACK_COLOR": [],
+  "_OVERVIEW_STARTUP_SUBEVENTS": [],
+  "_OVERVIEW_STEPPING_SUBEVENTS": [],
+  "_MID_TIER_SUBEVENTS": [],
+  "_OVERVIEW_ROW_ORDER": [],
+  "_OVERVIEW_TOP_PX": [],
+  "_OVERVIEW_BOTTOM_PX": [],
+  "_OVERVIEW_GANTT_PX": [],
+  "_OVERVIEW_STEP_TIME_PX": [],
+  "_OVERVIEW_SLICES_PX": [],
+  "_OVERVIEW_PANEL_GAP_PX": [],
+  "_OVERVIEW_LEGEND_GAP_PX": [],
+  "_OVERVIEW_RANGESELECTOR_GAP_PX": [],
+  "_OVERVIEW_RANGESLIDER_PX": [],
+  "_OVERVIEW_TITLE_TOP_PX": [],
+  "_RUN_TOP_PX": [],
+  "_RUN_BOTTOM_PX": [],
+  "_RUN_PLOT_PX": [],
+  "_RUN_LEGEND_GAP_PX": [],
+  "_RUN_TITLE_TOP_PX": [],
+  "_FIT_LEGEND_TITLE_GAP_PX": [],
+  "_SLOW_STEP_FACTOR": [],
+  "_STEP_TIME_RANGE_FACTOR": [],
+  "_STEP_TIME_RANGE_PERCENTILE": [],
+  "_STEP_LINE_COLOR": [],
+  "_SLOW_STEP_COLOR": [],
+  "_CKPT_STEP_COLOR": [],
+  "_JIT_STEP_COLOR": [],
+  "_BASELINE_COLOR": [],
+  "_BASELINE_BAND_COLOR": [],
+  "_OVERVIEW_PLOT_BG_COLOR": [],
+  "_SLICE_COLORS": [],
+  "_HTML_PAGE": [],
+  "_FIT_LEGEND_JS": [],
+  "_to_dt": [
+    "unix"
+  ],
+  "_fmt_dt": [
+    "unix"
+  ],
+  "_run_label": [
+    "run_idx"
+  ],
+  "_style_tier_for_kind": [
+    "kind"
+  ],
+  "_fix_legend": [
+    "fig",
+    "kind_label_map"
+  ],
+  "_add_topmost_hover_layer": [
+    "fig",
+    "df"
+  ],
+  "_hover": [
+    "seg",
+    "extra_lines",
+    "title_override"
+  ],
+  "_get_sub_event_details": [
+    "overview_seg",
+    "all_segments",
+    "rec_stats"
+  ],
+  "_stepping_runs": [
+    "steps",
+    "segments"
+  ],
+  "_panel_legend": [
+    "fig",
+    "text",
+    "yaxis"
+  ],
+  "_panel_yaxis": [
+    "title",
+    "y_max"
+  ],
+  "_add_step_time_panel": [
+    "fig",
+    "runs",
+    "baseline",
+    "yaxis",
+    "checkpoint_saves",
+    "jit_compiles"
+  ],
+  "_add_slices_panel": [
+    "fig",
+    "slice_counts",
+    "timeline_end",
+    "yaxis"
+  ],
+  "_Panel": {},
+  "build_overview_figure": [
+    "segments",
+    "workload_id",
+    "entries",
+    "rec_stats",
+    "parsed"
+  ],
+  "build_recovery_breakdown_figure": [
+    "incident",
+    "run_title"
+  ],
+  "build_figure": [
+    "segments",
+    "title"
+  ],
+  "_NA": [],
+  "_SEE_WARNINGS": [],
+  "_metric_or_warn": [
+    "label",
+    "compute",
+    "warnings"
+  ],
+  "_duration_or_na": [
+    "seconds"
+  ],
+  "_build_warnings_html": [
+    "warnings"
+  ],
+  "_build_summary_html": [
+    "segments",
+    "workload_id",
+    "entries",
+    "rec_stats",
+    "warnings"
+  ],
+  "_assemble_sections": [
+    "segments",
+    "workload_id",
+    "include_plotlyjs",
+    "entries"
+  ],
+  "to_html_file": [
+    "segments",
+    "workload_id",
+    "path",
+    "entries"
+  ],
+  "to_html_div": [
+    "segments",
+    "workload_id",
+    "entries"
+  ],
+  "FLAGS": [],
+  "_compare": [],
+  "_project_id": [],
+  "_required_project_id": [],
+  "_working_dir": [],
+  "_cache_dir": [],
+  "_ensure_output_dirs": [],
+  "main": [
+    "argv"
+  ],
+  "EventParserTest": {
+    "test_safe_float": [
+      "self"
+    ],
+    "test_standard_pairing": [
+      "self"
+    ],
+    "test_missing_end": [
+      "self"
+    ],
+    "test_missing_start": [
+      "self"
+    ],
+    "test_negative_duration": [
+      "self"
+    ],
+    "test_nan_values": [
+      "self"
+    ],
+    "test_multiple_starts_before_end": [
+      "self"
+    ],
+    "test_checkpoint_events": [
+      "self"
+    ],
+    "test_elasticity_events": [
+      "self"
+    ],
+    "test_elastic_goodput_keys": [
+      "self"
+    ],
+    "test_snapshot_restore_and_data_iterator_init_custom_events": [
+      "self"
+    ]
+  },
+  "BuilderTest": {
+    "test_build_timeline_labels_snapshot_restore": [
+      "self"
+    ],
+    "test_build_timeline_elastic_scale_up": [
+      "self"
+    ]
+  },
+  "MetricsTest": {
+    "test_calculate_goodput_metrics_non_elastic": [
+      "self"
+    ],
+    "test_calculate_goodput_metrics_raises_calculator_errors": [
+      "self"
+    ],
+    "test_summary_shows_goodput_error_and_keeps_other_metrics": [
+      "self"
+    ],
+    "test_html_file_escapes_workload_id": [
+      "self"
+    ],
+    "test_summary_lists_every_metric_error": [
+      "self"
+    ],
+    "test_summary_without_errors_has_no_warnings": [
+      "self"
+    ],
+    "test_calculate_goodput_metrics_elastic": [
+      "self"
+    ],
+    "test_calculate_goodput_metrics_without_job_start": [
+      "self"
+    ],
+    "test_calculate_timeline_metrics": [
+      "self"
+    ],
+    "_assert_lost_progress_consistent": [
+      "self",
+      "segments",
+      "inc"
+    ],
+    "test_extract_recovery_incidents_10_phases": [
+      "self"
+    ],
+    "_in_place_recovery_entries": [
+      "self",
+      "snapshot_save"
+    ],
+    "test_extract_recovery_incidents_in_place_custom_snapshot_restore": [
+      "self"
+    ],
+    "test_wasted_progress_carves_out_multiple_jit_intervals": [
+      "self"
+    ],
+    "test_wasted_progress_carves_out_jit_and_checkpoint_save": [
+      "self"
+    ],
+    "test_topmost_hover_layer": [
+      "self"
+    ],
+    "test_overview_skips_per_step_data_loading_fallback": [
+      "self"
+    ],
+    "test_per_run_skips_per_step_data_loading": [
+      "self"
+    ],
+    "test_widened_subevent_capped_at_container_end": [
+      "self"
+    ],
+    "test_rolled_back_steps_from_wasted_segs": [
+      "self"
+    ],
+    "test_single_run_reports_baseline_step_time": [
+      "self"
+    ],
+    "_assert_productive_steps_consistent": [
+      "self",
+      "segments"
+    ],
+    "test_productive_steps_carved_around_jit": [
+      "self"
+    ],
+    "test_stepping_container_and_productive_steps_in_figures": [
+      "self"
+    ],
+    "test_figures_keep_legend_below_title": [
+      "self"
+    ]
+  },
+  "StepTimesTest": {
+    "test_consecutive_step_deltas": [
+      "self"
+    ],
+    "test_lower_median": [
+      "self"
+    ],
+    "test_baseline_step_time": [
+      "self"
+    ],
+    "test_elastic_baseline_counts_steps_with_all_slices_active": [
+      "self"
+    ],
+    "test_expected_step_time_is_measured_per_slice_count": [
+      "self"
+    ],
+    "test_elastic_baseline_without_steps_with_all_slices_active": [
+      "self"
+    ],
+    "test_slice_counts_unknown_before_the_first_report": [
+      "self"
+    ],
+    "test_overlapping": [
+      "self"
+    ]
+  },
+  "_slice_counts": [
+    "ts",
+    "active",
+    "available",
+    "total"
+  ],
+  "_PATHWAYS_ENTRIES": [],
+  "_MCJAX_ENTRIES": [],
+  "_slice_down_entries": [
+    "one_slice_step_times"
+  ],
+  "OverviewPanelsTest": {
+    "_figure": [
+      "self",
+      "entries"
+    ],
+    "test_pathways_elastic_workload_has_both_panels": [
+      "self"
+    ],
+    "test_mcjax_workload_has_no_slices_panel": [
+      "self"
+    ],
+    "test_segments_only_figure_is_unchanged": [
+      "self"
+    ],
+    "test_overview_badge_lists_panels": [
+      "self"
+    ],
+    "test_steps_with_fewer_slices_are_compared_with_their_expected_time": [
+      "self"
+    ],
+    "test_band_is_lowered_when_steps_with_fewer_slices_are_faster": [
+      "self"
+    ],
+    "test_steps_without_an_expected_time_are_not_marked": [
+      "self"
+    ],
+    "test_slow_steps_with_a_cause_are_not_red": [
+      "self"
+    ]
+  },
+  "_entry": [
+    "minute",
+    "payload",
+    "text"
+  ],
+  "_FakeClient": {
+    "__init__": [
+      "self",
+      "pages",
+      "errors"
+    ],
+    "list_log_entries": [
+      "self",
+      "request"
+    ]
+  },
+  "FetchLogEntriesTest": {
+    "setUp": [
+      "self"
+    ],
+    "_fetch": [
+      "self",
+      "client"
+    ],
+    "test_reads_all_pages": [
+      "self"
+    ],
+    "test_quota_error_retries_only_that_page": [
+      "self"
+    ],
+    "test_quota_retries_give_up": [
+      "self"
+    ],
+    "test_other_errors_are_not_retried": [
+      "self"
+    ],
+    "test_fetch_logs_returns_payloads": [
+      "self"
+    ],
+    "test_invalid_workload_id": [
+      "self"
+    ]
+  },
+  "get_project_id": [],
+  "load_intervals_from_json": [
+    "file_path"
+  ],
+  "analyze_run": [
+    "project_id",
+    "run_name",
+    "exclusions"
+  ],
+  "print_report": [
+    "run_name",
+    "gp",
+    "breakdown",
+    "step",
+    "excl_sec"
+  ]
+}

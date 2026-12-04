@@ -1,0 +1,1800 @@
+{
+  "__all__": [],
+  "left_pad_and_stack_1D": [
+    "tensors"
+  ],
+  "interpolate_quantiles": [
+    "query_quantile_levels",
+    "original_quantile_levels",
+    "original_values"
+  ],
+  "weighted_quantile": [
+    "query_quantile_levels",
+    "sample_weights",
+    "samples"
+  ],
+  "__version__": [],
+  "logger": [],
+  "ChronosBoltConfig": {},
+  "ChronosBoltOutput": {},
+  "Patch": {
+    "__init__": [
+      "self",
+      "patch_size",
+      "patch_stride"
+    ],
+    "forward": [
+      "self",
+      "x"
+    ]
+  },
+  "InstanceNorm": {
+    "__init__": [
+      "self",
+      "eps",
+      "use_arcsinh"
+    ],
+    "forward": [
+      "self",
+      "x",
+      "loc_scale"
+    ],
+    "inverse": [
+      "self",
+      "x",
+      "loc_scale",
+      "output_dtype"
+    ]
+  },
+  "ResidualBlock": {
+    "__init__": [
+      "self",
+      "in_dim",
+      "h_dim",
+      "out_dim",
+      "act_fn_name",
+      "dropout_p",
+      "use_layer_norm"
+    ],
+    "forward": [
+      "self",
+      "x"
+    ]
+  },
+  "ChronosBoltModelForForecasting": {
+    "_keys_to_ignore_on_load_missing": [],
+    "_keys_to_ignore_on_load_unexpected": [],
+    "_tied_weights_keys": [],
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "_init_weights": [
+      "self",
+      "module"
+    ],
+    "encode": [
+      "self",
+      "context",
+      "mask"
+    ],
+    "forward": [
+      "self",
+      "context",
+      "mask",
+      "target",
+      "target_mask"
+    ],
+    "_init_decoder": [
+      "self",
+      "config"
+    ],
+    "decode": [
+      "self",
+      "input_embeds",
+      "attention_mask",
+      "hidden_states",
+      "output_attentions"
+    ]
+  },
+  "ChronosBoltPipeline": {
+    "__init__": [
+      "self",
+      "model"
+    ],
+    "model_context_length": [
+      "self"
+    ],
+    "model_prediction_length": [
+      "self"
+    ],
+    "quantiles": [
+      "self"
+    ],
+    "embed": [
+      "self",
+      "context"
+    ],
+    "predict": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "limit_prediction_length"
+    ],
+    "predict_quantiles": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "quantile_levels"
+    ],
+    "from_pretrained": [
+      "cls",
+      "pretrained_model_name_or_path"
+    ]
+  },
+  "MODEL_FILENAMES": [],
+  "CLOUDFRONT_MAPPING": [],
+  "CHUNK_SIZE": [],
+  "download_model_files_from_cloudfront": [
+    "cloudfront_url",
+    "bucket",
+    "prefix",
+    "local_path",
+    "force_download"
+  ],
+  "download_model_files_from_s3": [
+    "bucket",
+    "prefix",
+    "local_path",
+    "force_download",
+    "boto3_session"
+  ],
+  "cache_model_from_s3": [
+    "s3_uri",
+    "force_download",
+    "boto3_session"
+  ],
+  "ForecastType": {
+    "SAMPLES": [],
+    "QUANTILES": []
+  },
+  "PipelineRegistry": {
+    "__new__": [
+      "cls",
+      "name",
+      "bases",
+      "attrs"
+    ]
+  },
+  "BaseChronosPipeline": {
+    "__init__": [
+      "self",
+      "inner_model"
+    ],
+    "model_context_length": [
+      "self"
+    ],
+    "model_prediction_length": [
+      "self"
+    ],
+    "_prepare_and_validate_context": [
+      "self",
+      "context"
+    ],
+    "predict": [
+      "self",
+      "inputs",
+      "prediction_length"
+    ],
+    "predict_quantiles": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "quantile_levels"
+    ],
+    "predict_df": [
+      "self",
+      "df"
+    ],
+    "predict_fev": [
+      "self",
+      "task",
+      "batch_size"
+    ],
+    "_fev_window_to_df": [
+      "window",
+      "as_univariate"
+    ],
+    "from_pretrained": [
+      "cls",
+      "pretrained_model_name_or_path"
+    ]
+  },
+  "ChronosConfig": {
+    "__post_init__": [
+      "self"
+    ],
+    "create_tokenizer": [
+      "self"
+    ]
+  },
+  "ChronosTokenizer": {
+    "context_input_transform": [
+      "self",
+      "context"
+    ],
+    "label_input_transform": [
+      "self",
+      "label",
+      "tokenizer_state"
+    ],
+    "output_transform": [
+      "self",
+      "samples",
+      "tokenizer_state"
+    ]
+  },
+  "MeanScaleUniformBins": {
+    "__init__": [
+      "self",
+      "low_limit",
+      "high_limit",
+      "config"
+    ],
+    "_input_transform": [
+      "self",
+      "context",
+      "scale"
+    ],
+    "_append_eos_token": [
+      "self",
+      "token_ids",
+      "attention_mask"
+    ],
+    "context_input_transform": [
+      "self",
+      "context"
+    ],
+    "label_input_transform": [
+      "self",
+      "label",
+      "scale"
+    ],
+    "output_transform": [
+      "self",
+      "samples",
+      "scale"
+    ]
+  },
+  "ChronosModel": {
+    "__init__": [
+      "self",
+      "config",
+      "model"
+    ],
+    "device": [
+      "self"
+    ],
+    "encode": [
+      "self",
+      "input_ids",
+      "attention_mask"
+    ],
+    "forward": [
+      "self",
+      "input_ids",
+      "attention_mask",
+      "prediction_length",
+      "num_samples",
+      "temperature",
+      "top_k",
+      "top_p"
+    ]
+  },
+  "ChronosPipeline": {
+    "__init__": [
+      "self",
+      "tokenizer",
+      "model"
+    ],
+    "model_context_length": [
+      "self"
+    ],
+    "model_prediction_length": [
+      "self"
+    ],
+    "_prepare_and_validate_context": [
+      "self",
+      "context"
+    ],
+    "embed": [
+      "self",
+      "context"
+    ],
+    "predict": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "num_samples",
+      "temperature",
+      "top_k",
+      "top_p",
+      "limit_prediction_length"
+    ],
+    "predict_quantiles": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "quantile_levels"
+    ],
+    "from_pretrained": [
+      "cls",
+      "pretrained_model_name_or_path"
+    ]
+  },
+  "_infer_freq": [
+    "index"
+  ],
+  "get_series_lengths": [
+    "df",
+    "id_column"
+  ],
+  "infer_freq_from_df": [
+    "df",
+    "id_column",
+    "timestamp_column"
+  ],
+  "make_future_df": [
+    "df",
+    "prediction_length",
+    "freq",
+    "id_column",
+    "timestamp_column"
+  ],
+  "normalize_df": [
+    "df",
+    "id_column",
+    "timestamp_column",
+    "order"
+  ],
+  "validate_df": [
+    "df",
+    "future_df",
+    "target_columns",
+    "known_covariates_names",
+    "prediction_length",
+    "id_column",
+    "timestamp_column"
+  ],
+  "validate_and_normalize_df": [
+    "df",
+    "future_df",
+    "target_columns",
+    "prediction_length",
+    "known_covariates_names",
+    "id_column",
+    "timestamp_column"
+  ],
+  "validate_df_inputs": [],
+  "convert_df_input_to_list_of_dicts_input": [
+    "df",
+    "future_df",
+    "target_columns",
+    "prediction_length",
+    "id_column",
+    "timestamp_column",
+    "validate_inputs"
+  ],
+  "is_trending": [
+    "context",
+    "min_r2",
+    "min_observations"
+  ],
+  "_linear": [
+    "context",
+    "min_r2"
+  ],
+  "_running_total": [
+    "context"
+  ],
+  "difference": [
+    "context",
+    "rows"
+  ],
+  "cumulate": [
+    "prediction",
+    "context",
+    "median_index"
+  ],
+  "Chronos3Output": {},
+  "Chronos3Embedding": {},
+  "Chronos3EncoderBlock": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "forward": [
+      "self",
+      "hidden_states"
+    ]
+  },
+  "Chronos3Encoder": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "forward": [
+      "self",
+      "inputs_embeds"
+    ]
+  },
+  "Chronos3Model": {
+    "config_class": [],
+    "_no_split_modules": [],
+    "_supports_sdpa": [],
+    "_keep_in_fp32_modules": [],
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "initial_buffers": [
+      "self"
+    ],
+    "_init_weights": [
+      "self",
+      "module"
+    ],
+    "_validate_input": [
+      "self",
+      "context",
+      "context_mask",
+      "group_ids",
+      "future_covariates",
+      "future_covariates_mask",
+      "num_output_patches",
+      "future_target",
+      "future_target_mask"
+    ],
+    "_time_encoding": [
+      "self",
+      "start",
+      "length",
+      "batch_size",
+      "patch_size"
+    ],
+    "_prepare_patched_context": [
+      "self",
+      "context",
+      "context_mask",
+      "adjust_loc_scale",
+      "norm_skip"
+    ],
+    "_prepare_patched_future": [
+      "self",
+      "future_covariates",
+      "future_covariates_mask",
+      "loc_scale",
+      "num_output_patches",
+      "batch_size"
+    ],
+    "_embed": [
+      "self",
+      "context",
+      "context_mask",
+      "group_ids",
+      "future_covariates",
+      "future_covariates_mask",
+      "num_output_patches",
+      "future_target",
+      "future_target_mask",
+      "adjust_loc_scale",
+      "norm_skip"
+    ],
+    "_monotone_quantiles": [
+      "self",
+      "head_output"
+    ],
+    "_normalized_quantiles": [
+      "self",
+      "forecast_embeds"
+    ],
+    "_quantile_loss": [
+      "self",
+      "quantile_preds",
+      "embedding",
+      "covariates_mask"
+    ],
+    "_aggregates": [
+      "self",
+      "forecast_embeds",
+      "quantile_preds",
+      "embedding",
+      "aggregation_mask"
+    ],
+    "decode": [
+      "self",
+      "hidden_states",
+      "embedding",
+      "aggregation_mask"
+    ],
+    "forward": [
+      "self",
+      "context",
+      "context_mask",
+      "group_ids",
+      "future_covariates",
+      "future_covariates_mask",
+      "num_output_patches",
+      "future_target",
+      "future_target_mask",
+      "aggregation_mask",
+      "text"
+    ],
+    "encode": [
+      "self",
+      "context",
+      "context_mask",
+      "group_ids",
+      "future_covariates",
+      "future_covariates_mask",
+      "num_output_patches",
+      "future_target",
+      "future_target_mask",
+      "aggregation_mask",
+      "text",
+      "num_output_positions"
+    ],
+    "_validate_text": [
+      "self",
+      "text",
+      "batch_size",
+      "aggregation_mask"
+    ],
+    "_prepend_text_tokens": [
+      "self",
+      "embedding",
+      "context",
+      "context_mask",
+      "group_ids",
+      "text"
+    ]
+  },
+  "_first_observed_position": [
+    "patched_context_mask",
+    "position_ids",
+    "group_ids",
+    "skip_unobserved"
+  ],
+  "LocScale": {},
+  "_unless": [
+    "skip",
+    "fn",
+    "x"
+  ],
+  "_FUSED": [],
+  "_eager_gpu_inference": [
+    "x"
+  ],
+  "_qk_finish": [
+    "device",
+    "dtype",
+    "d_kv"
+  ],
+  "_try_qk_finish": [
+    "device",
+    "dtype",
+    "d_kv"
+  ],
+  "_without_qk_finish": [
+    "device",
+    "dtype",
+    "d_kv",
+    "error"
+  ],
+  "RMSNorm": {
+    "__init__": [
+      "self",
+      "hidden_size",
+      "eps"
+    ],
+    "forward": [
+      "self",
+      "hidden_states"
+    ]
+  },
+  "rotate_half": [
+    "x"
+  ],
+  "turn": [
+    "x",
+    "cos",
+    "sin"
+  ],
+  "pair_speeds": [
+    "d_kv",
+    "theta"
+  ],
+  "TimeRoPE": {
+    "__init__": [
+      "self",
+      "d_kv",
+      "theta"
+    ],
+    "initial_buffers": [
+      "self"
+    ],
+    "forward": [
+      "self",
+      "like",
+      "position_ids"
+    ]
+  },
+  "SeriesPhase": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "initial_buffers": [
+      "self"
+    ],
+    "forward": [
+      "self",
+      "hidden_states",
+      "context_mask",
+      "offset"
+    ]
+  },
+  "MHA": {
+    "__init__": [
+      "self",
+      "config",
+      "use_rope",
+      "logn"
+    ],
+    "forward": [
+      "self",
+      "hidden_states",
+      "mask",
+      "position_ids",
+      "query_logn",
+      "rotation",
+      "num_queries"
+    ]
+  },
+  "TimeSelfAttention": {
+    "__init__": [
+      "self",
+      "config",
+      "logn"
+    ],
+    "forward": [
+      "self",
+      "hidden_states",
+      "attention_mask",
+      "position_ids",
+      "query_logn",
+      "num_output_positions"
+    ]
+  },
+  "GroupSelfAttention": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "forward": [
+      "self",
+      "hidden_states",
+      "attention_mask",
+      "query_logn",
+      "series_angles",
+      "unturned_positions"
+    ]
+  },
+  "MLP": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "forward": [
+      "self",
+      "hidden_states"
+    ]
+  },
+  "FeedForward": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "forward": [
+      "self",
+      "hidden_states"
+    ]
+  },
+  "query_logn": [
+    "group_ids",
+    "attention_mask",
+    "uncounted",
+    "time_ref",
+    "group_ref"
+  ],
+  "qk_finish": [
+    "x",
+    "gain",
+    "eps",
+    "factor",
+    "cos",
+    "sin",
+    "unturned"
+  ],
+  "SCALE_FRACTIONS": [],
+  "NUM_SCALE_FEATURES": [],
+  "NUM_FRAME_FEATURES": [],
+  "SCALE_HINT_TARGET_DISTANCE": [],
+  "_visible": [
+    "mask"
+  ],
+  "TextPrefix": {
+    "__init__": [
+      "self",
+      "config",
+      "text_config"
+    ],
+    "forward": [
+      "self",
+      "embeds",
+      "mask",
+      "batch_size",
+      "dtype",
+      "device",
+      "row_tags"
+    ]
+  },
+  "FrameToken": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "forward": [
+      "self",
+      "loc_scale",
+      "context",
+      "dtype"
+    ]
+  },
+  "context_scale_features": [
+    "context",
+    "scale"
+  ],
+  "ScaleHints": {
+    "__init__": [
+      "self",
+      "hints",
+      "distance"
+    ],
+    "__call__": [
+      "self",
+      "loc_scale"
+    ]
+  },
+  "AGGREGATIONS": [],
+  "masked_aggregates": [
+    "x",
+    "mask",
+    "use_arcsinh"
+  ],
+  "aggregate_loss": [
+    "preds",
+    "targets",
+    "num_steps",
+    "quantiles"
+  ],
+  "AggregationHead": {
+    "__init__": [
+      "self",
+      "config",
+      "patch_size",
+      "num_quantiles"
+    ],
+    "forward": [
+      "self",
+      "forecast_embeds",
+      "mask",
+      "per_step_aggregates"
+    ],
+    "_corrections": [
+      "self",
+      "forecast_embeds",
+      "mask"
+    ]
+  },
+  "Inputs": [],
+  "Chronos3Pipeline": {
+    "__init__": [
+      "self",
+      "model"
+    ],
+    "compile": [
+      "self"
+    ],
+    "model_context_length": [
+      "self"
+    ],
+    "model_output_patch_size": [
+      "self"
+    ],
+    "model_prediction_length": [
+      "self"
+    ],
+    "quantiles": [
+      "self"
+    ],
+    "max_output_patches": [
+      "self"
+    ],
+    "fit": [
+      "self"
+    ],
+    "predict": [
+      "self",
+      "inputs",
+      "prediction_length"
+    ],
+    "_aggregation_mask": [
+      "self",
+      "aggregation",
+      "indices",
+      "prediction_length",
+      "max_output_patches",
+      "text"
+    ],
+    "_forecast": [
+      "self",
+      "inputs",
+      "batch_size",
+      "cross_learning",
+      "symmetric_averaging",
+      "trend_differencing",
+      "context_upsampling",
+      "clip_nonnegative",
+      "snap_integers",
+      "nan_context_fallback",
+      "text",
+      "after_batch"
+    ],
+    "_upsampled_rows": [
+      "self",
+      "context",
+      "group_ids",
+      "prediction_length",
+      "max_output_patches"
+    ],
+    "_predict_upsampled": [
+      "self",
+      "context",
+      "group_ids",
+      "future_covariates",
+      "upsampled",
+      "prediction_length"
+    ],
+    "_predict_batch": [
+      "self",
+      "context",
+      "group_ids",
+      "future_covariates",
+      "unrolled_quantiles",
+      "prediction_length",
+      "max_output_patches",
+      "text",
+      "aggregation",
+      "aggregation_mask"
+    ],
+    "_compile_scope": [
+      "self",
+      "num_rows"
+    ],
+    "_predict_step": [
+      "self",
+      "context",
+      "group_ids",
+      "future_covariates",
+      "num_output_patches",
+      "text",
+      "aggregation",
+      "aggregation_mask"
+    ],
+    "predict_quantiles": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "quantile_levels"
+    ],
+    "predict_df": [
+      "self",
+      "df",
+      "future_df"
+    ],
+    "predict_fev": [
+      "self",
+      "task",
+      "batch_size"
+    ],
+    "embed": [
+      "self",
+      "inputs"
+    ],
+    "from_pretrained": [
+      "cls",
+      "pretrained_model_name_or_path"
+    ],
+    "save_pretrained": [
+      "self",
+      "save_directory"
+    ]
+  },
+  "_is_daily_or_coarser": [
+    "freq"
+  ],
+  "_truncated": [
+    "prepared",
+    "context_length"
+  ],
+  "_prob_mass_per_quantile_level": [
+    "quantile_levels"
+  ],
+  "_stacked_columns": [
+    "df",
+    "future_df",
+    "target",
+    "id_column",
+    "timestamp_column"
+  ],
+  "Chronos3ForecastingConfig": {
+    "__post_init__": [
+      "self"
+    ]
+  },
+  "Chronos3TextConfig": {
+    "__post_init__": [
+      "self"
+    ]
+  },
+  "Chronos3Config": {
+    "model_type": [],
+    "attribute_map": [],
+    "__init__": [
+      "self",
+      "d_model",
+      "d_kv",
+      "d_ff",
+      "num_layers",
+      "num_heads",
+      "dropout_rate",
+      "layer_norm_epsilon",
+      "rope_theta",
+      "logn_ref_time",
+      "logn_ref_group",
+      "use_aggregation_head",
+      "aggregation_head_num_layers",
+      "chronos_config",
+      "text_config"
+    ]
+  },
+  "Chronos3TextInputs": {},
+  "_NO_TAG": [],
+  "_INT_RATIO": [],
+  "_normalize_ratios": [
+    "sentence"
+  ],
+  "_prose": [
+    "statements"
+  ],
+  "_ItemText": {},
+  "_build_item_text": [
+    "item"
+  ],
+  "_append_known_covariates": [
+    "prepared",
+    "rows"
+  ],
+  "_EmbeddingSpec": {},
+  "_EMBEDDING_INSTRUCTIONS": [],
+  "_EMBED_BATCH_SIZE": [],
+  "Chronos3TextEncoder": {
+    "__init__": [
+      "self",
+      "text_config"
+    ],
+    "unload": [
+      "self"
+    ],
+    "__call__": [
+      "self",
+      "items"
+    ],
+    "_embed": [
+      "self",
+      "texts"
+    ],
+    "_load": [
+      "self"
+    ]
+  },
+  "_split": [
+    "tokens",
+    "k"
+  ],
+  "StatementType": [],
+  "Statement": {
+    "__post_init__": [
+      "self"
+    ]
+  },
+  "ItemTranslation": {},
+  "ForecastTexts": {
+    "check_window": [
+      "self"
+    ],
+    "save": [
+      "self",
+      "path"
+    ],
+    "load": [
+      "cls",
+      "path"
+    ]
+  },
+  "TranslationError": {},
+  "Translator": {
+    "__init__": [
+      "self"
+    ],
+    "translate_df": [
+      "self",
+      "df",
+      "text",
+      "prediction_length",
+      "future_df"
+    ],
+    "_translate_item": [
+      "self",
+      "request",
+      "system"
+    ],
+    "_read_reply": [
+      "self",
+      "reply",
+      "request"
+    ],
+    "_complete": [
+      "self",
+      "system",
+      "user",
+      "tool"
+    ]
+  },
+  "CLIENT_CONFIG": [],
+  "MODEL_ERRORS": [],
+  "BedrockTranslator": {
+    "__init__": [
+      "self",
+      "model_id"
+    ],
+    "_complete": [
+      "self",
+      "system",
+      "user",
+      "tool"
+    ]
+  },
+  "_is_model_error": [
+    "e"
+  ],
+  "_rejects_cache": [
+    "e"
+  ],
+  "GRID_SLACK": [],
+  "GRID_NAMES": [],
+  "SPAN_UNITS": [],
+  "MONTHS": [],
+  "ISO_DATE": [],
+  "WORD_DATE": [],
+  "WINDOWS": [],
+  "MIN_WINDOW_STEPS": [],
+  "MIN_VALUES": [],
+  "BLOCK": [],
+  "MAX_WINDOW_COVARIATES": [],
+  "MAX_WINDOW_VALUES": [],
+  "_TranslationRequest": {
+    "context_length": [
+      "self"
+    ]
+  },
+  "PromptSet": {},
+  "load_prompts": [
+    "text_version"
+  ],
+  "item_requests": [
+    "df",
+    "text",
+    "prediction_length",
+    "future_df"
+  ],
+  "_text_fields": [
+    "text",
+    "item_ids"
+  ],
+  "system_prompt": [
+    "prompts",
+    "requests",
+    "columns"
+  ],
+  "user_message": [
+    "prompts",
+    "request"
+  ],
+  "_future_values": [
+    "request",
+    "column"
+  ],
+  "_value": [
+    "v"
+  ],
+  "median_cadence": [
+    "ts"
+  ],
+  "is_sub_daily": [
+    "cadence"
+  ],
+  "_format": [
+    "cadence"
+  ],
+  "_label": [
+    "t",
+    "fmt"
+  ],
+  "span_section": [
+    "ts",
+    "context_length"
+  ],
+  "step_index": [
+    "ts",
+    "context_length",
+    "prediction_length",
+    "text"
+  ],
+  "_full_index": [
+    "ts",
+    "context_length",
+    "prediction_length"
+  ],
+  "_compact_index": [
+    "ts",
+    "context_length",
+    "prediction_length",
+    "text",
+    "sub_daily_full_max"
+  ],
+  "_named_steps": [
+    "text",
+    "ts",
+    "sub_daily"
+  ],
+  "_text_dates": [
+    "text",
+    "years",
+    "sub_daily"
+  ],
+  "date_to_step": [
+    "date",
+    "ts",
+    "context_length"
+  ],
+  "snap_to_grid": [
+    "date",
+    "ts"
+  ],
+  "context_frame": [
+    "values",
+    "min_observed"
+  ],
+  "column_statistics": [
+    "values"
+  ],
+  "_steps": [
+    "n"
+  ],
+  "window_spreads": [
+    "x"
+  ],
+  "excursions": [
+    "x",
+    "iqr",
+    "max_peaks"
+  ],
+  "dominant_cycle": [
+    "values"
+  ],
+  "_MAX_PEAKS": [],
+  "position_row": [
+    "statement"
+  ],
+  "_cycle_wave": [
+    "n",
+    "period",
+    "marks"
+  ],
+  "_cycle_train": [
+    "side",
+    "period"
+  ],
+  "_seasonality_marks": [
+    "statement"
+  ],
+  "STATEMENT_KEYS": [],
+  "ANCHOR_KEYS": [],
+  "EPISODE_KEYS": [],
+  "STATED_STEP": [],
+  "STEP_TOLERANCE": [],
+  "read_reply": [
+    "reply",
+    "request",
+    "prompts"
+  ],
+  "_is_int": [
+    "x"
+  ],
+  "_normalized": [
+    "s"
+  ],
+  "_valid_anchor": [
+    "anchor"
+  ],
+  "_dated": [
+    "s",
+    "request"
+  ],
+  "_to_statements": [
+    "statements",
+    "column",
+    "request",
+    "clauses"
+  ],
+  "_episodes": [
+    "s",
+    "request",
+    "clauses"
+  ],
+  "_value_hints": [
+    "s",
+    "frame",
+    "clauses"
+  ],
+  "BOUND_NUMBER": [],
+  "TEMPORARY": [],
+  "_bounds": [
+    "censors",
+    "context",
+    "prediction_length"
+  ],
+  "_bound_level": [
+    "sentence",
+    "upper",
+    "f"
+  ],
+  "NUMBER": [],
+  "PERCENT": [],
+  "SIDE": [],
+  "UNITS_END": [],
+  "QUANTITIES": [],
+  "QUANTITY_PATTERNS": [],
+  "_quantity": [
+    "sentence",
+    "direction",
+    "f"
+  ],
+  "_number": [
+    "text"
+  ],
+  "_sign": [
+    "side"
+  ],
+  "Schedule": {
+    "windows": [
+      "self",
+      "lo",
+      "hi"
+    ]
+  },
+  "SCHEDULE_SLOTS": [],
+  "_pattern": [
+    "template",
+    "slots",
+    "named"
+  ],
+  "_schedule_clauses": [
+    "templates",
+    "slots"
+  ],
+  "_find": [
+    "patterns",
+    "sentence"
+  ],
+  "Clauses": {
+    "__init__": [
+      "self",
+      "clauses"
+    ],
+    "is_recurring": [
+      "self",
+      "sentence"
+    ],
+    "sized_by_episode": [
+      "self",
+      "sentence"
+    ],
+    "changed_clause": [
+      "self",
+      "sentence"
+    ],
+    "schedule": [
+      "self",
+      "sentence"
+    ],
+    "spike_schedule": [
+      "self",
+      "sentence"
+    ]
+  },
+  "_clauses": [
+    "prompts"
+  ],
+  "Chronos2EncoderBlockOutput": {},
+  "Chronos2EncoderBlock": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "forward": [
+      "self",
+      "hidden_states"
+    ]
+  },
+  "Chronos2EncoderOutput": {},
+  "Chronos2Encoder": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "_expand_and_invert_time_attention_mask": [
+      "attention_mask",
+      "floating_type"
+    ],
+    "_construct_and_invert_group_time_mask": [
+      "group_ids",
+      "attention_mask",
+      "floating_type"
+    ],
+    "forward": [
+      "self",
+      "inputs_embeds"
+    ]
+  },
+  "Chronos2Output": {},
+  "Chronos2Model": {
+    "config_class": [],
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "_init_weights": [
+      "self",
+      "module"
+    ],
+    "_validate_input": [
+      "self",
+      "context",
+      "context_mask",
+      "group_ids",
+      "future_covariates",
+      "future_covariates_mask",
+      "num_output_patches",
+      "future_target",
+      "future_target_mask"
+    ],
+    "_prepare_patched_context": [
+      "self",
+      "context",
+      "context_mask"
+    ],
+    "_prepare_patched_future": [
+      "self",
+      "future_covariates",
+      "future_covariates_mask",
+      "loc_scale",
+      "num_output_patches",
+      "batch_size"
+    ],
+    "_compute_loss": [
+      "self",
+      "quantile_preds",
+      "future_target",
+      "future_target_mask",
+      "patched_future_covariates_mask",
+      "loc_scale",
+      "num_output_patches"
+    ],
+    "encode": [
+      "self",
+      "context",
+      "context_mask",
+      "group_ids",
+      "future_covariates",
+      "future_covariates_mask",
+      "num_output_patches",
+      "future_target",
+      "future_target_mask",
+      "output_attentions"
+    ],
+    "forward": [
+      "self",
+      "context",
+      "context_mask",
+      "group_ids",
+      "future_covariates",
+      "future_covariates_mask",
+      "num_output_patches",
+      "future_target",
+      "future_target_mask",
+      "output_attentions"
+    ]
+  },
+  "Chronos2RotaryEmbedding": {
+    "__init__": [
+      "self",
+      "config",
+      "device"
+    ],
+    "compute_default_rope_parameters": [
+      "config",
+      "device",
+      "seq_len"
+    ],
+    "forward": [
+      "self",
+      "x",
+      "position_ids"
+    ],
+    "rotate_half": [
+      "x"
+    ],
+    "apply_rotary_pos_emb": [
+      "q",
+      "k",
+      "cos",
+      "sin",
+      "unsqueeze_dim"
+    ]
+  },
+  "Chronos2LayerNorm": {
+    "__init__": [
+      "self",
+      "hidden_size",
+      "eps"
+    ],
+    "forward": [
+      "self",
+      "hidden_states"
+    ]
+  },
+  "AttentionOutput": {},
+  "TimeCrossAttention": {
+    "__init__": [
+      "self",
+      "config"
+    ],
+    "forward": [
+      "self",
+      "hidden_states",
+      "attention_mask",
+      "encoder_states",
+      "output_attentions"
+    ]
+  },
+  "MAX_REJECTED_SAMPLES": [],
+  "left_pad_and_cat_2D": [
+    "tensors"
+  ],
+  "DatasetMode": {
+    "TRAIN": [],
+    "VALIDATION": [],
+    "TEST": []
+  },
+  "Chronos2Dataset": {
+    "__init__": [
+      "self",
+      "inputs",
+      "context_length",
+      "prediction_length",
+      "batch_size",
+      "output_patch_size",
+      "min_past",
+      "mode"
+    ],
+    "_construct_slice": [
+      "self",
+      "input_idx"
+    ],
+    "_build_batch": [
+      "self",
+      "input_indices"
+    ],
+    "_generate_train_batches": [
+      "self"
+    ],
+    "_generate_sequential_batches": [
+      "self"
+    ],
+    "__iter__": [
+      "self"
+    ],
+    "convert_inputs": [
+      "cls"
+    ]
+  },
+  "validate_and_prepare_single_dict_task": [],
+  "convert_list_of_tensors_input_to_list_of_dicts_input": [],
+  "convert_tensor_input_to_list_of_dicts_input": [],
+  "convert_fev_window_to_list_of_dicts_input": [],
+  "Chronos2Pipeline": {
+    "__init__": [
+      "self",
+      "model"
+    ],
+    "_get_prob_mass_per_quantile_level": [
+      "quantile_levels"
+    ],
+    "model_context_length": [
+      "self"
+    ],
+    "model_output_patch_size": [
+      "self"
+    ],
+    "model_prediction_length": [
+      "self"
+    ],
+    "quantiles": [
+      "self"
+    ],
+    "max_output_patches": [
+      "self"
+    ],
+    "fit": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "validation_inputs",
+      "finetune_mode",
+      "lora_config",
+      "context_length",
+      "learning_rate",
+      "num_steps",
+      "batch_size",
+      "output_dir",
+      "min_past",
+      "finetuned_ckpt_name",
+      "callbacks",
+      "remove_printer_callback",
+      "disable_data_parallel"
+    ],
+    "_prepare_inputs_for_long_horizon_unrolling": [
+      "self",
+      "context",
+      "group_ids",
+      "future_covariates",
+      "unrolled_quantiles"
+    ],
+    "_autoregressive_unroll_for_long_horizon": [
+      "self",
+      "context",
+      "group_ids",
+      "future_covariates",
+      "prediction",
+      "unrolled_quantiles",
+      "unrolled_sample_weights",
+      "num_output_patches"
+    ],
+    "predict": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "batch_size",
+      "context_length",
+      "cross_learning",
+      "limit_prediction_length"
+    ],
+    "_predict_batch": [
+      "self",
+      "context",
+      "group_ids",
+      "future_covariates",
+      "unrolled_quantiles_tensor",
+      "prediction_length",
+      "max_output_patches",
+      "target_idx_ranges"
+    ],
+    "_predict_step": [
+      "self",
+      "context",
+      "group_ids",
+      "future_covariates",
+      "num_output_patches"
+    ],
+    "_slide_context_and_future_covariates": [
+      "context",
+      "future_covariates",
+      "slide_by"
+    ],
+    "predict_quantiles": [
+      "self",
+      "inputs",
+      "prediction_length",
+      "quantile_levels"
+    ],
+    "predict_df": [
+      "self",
+      "df",
+      "future_df",
+      "id_column",
+      "timestamp_column",
+      "target",
+      "prediction_length",
+      "quantile_levels",
+      "batch_size",
+      "context_length",
+      "cross_learning",
+      "validate_inputs",
+      "freq"
+    ],
+    "predict_fev": [
+      "self",
+      "task",
+      "batch_size",
+      "as_univariate",
+      "finetune_kwargs"
+    ],
+    "embed": [
+      "self",
+      "inputs",
+      "batch_size",
+      "context_length"
+    ],
+    "from_pretrained": [
+      "cls",
+      "pretrained_model_name_or_path"
+    ],
+    "save_pretrained": [
+      "self",
+      "save_directory"
+    ]
+  },
+  "seed_worker": [
+    "worker_id"
+  ],
+  "EvaluateAndSaveFinalStepCallback": {
+    "on_step_end": [
+      "self",
+      "args",
+      "state",
+      "control"
+    ]
+  },
+  "Chronos2Trainer": {
+    "get_train_dataloader": [
+      "self"
+    ],
+    "get_eval_dataloader": [
+      "self",
+      "eval_dataset"
+    ]
+  },
+  "PreparedInput": {},
+  "prepare_inputs": [
+    "inputs",
+    "prediction_length"
+  ],
+  "validate_prepared_schema": [
+    "prepared_input"
+  ],
+  "from_tensor": [
+    "data",
+    "prediction_length"
+  ],
+  "from_list_of_tensors": [
+    "data",
+    "prediction_length"
+  ],
+  "from_data_frame": [
+    "df",
+    "target_columns",
+    "prediction_length",
+    "future_df",
+    "known_covariates_names",
+    "id_column",
+    "timestamp_column",
+    "use_target_encoding",
+    "validate_inputs"
+  ],
+  "from_list_of_dicts": [
+    "data",
+    "prediction_length",
+    "known_covariates_names",
+    "use_target_encoding",
+    "validate_inputs"
+  ],
+  "_stack_covariate": [
+    "data",
+    "group",
+    "key"
+  ],
+  "_encode_categorical": [
+    "past",
+    "future",
+    "target",
+    "id_codes",
+    "future_id_codes",
+    "n_series",
+    "target_encode"
+  ],
+  "_build_prepared_inputs": [
+    "target",
+    "past_covariates",
+    "future_covariates",
+    "known_future_columns",
+    "series_lengths",
+    "prediction_length",
+    "use_target_encoding"
+  ],
+  "_validate_list_of_dicts": [
+    "data",
+    "prediction_length",
+    "known_covariates_names"
+  ],
+  "_is_unavailable": [
+    "value"
+  ],
+  "_target_encode": [
+    "id_codes",
+    "cat_codes",
+    "target",
+    "n_items",
+    "n_categories",
+    "future_id_codes",
+    "future_cat_codes",
+    "smooth"
+  ],
+  "Chronos2CoreConfig": {
+    "model_type": [],
+    "attribute_map": [],
+    "__init__": [
+      "self",
+      "d_model",
+      "d_kv",
+      "d_ff",
+      "num_layers",
+      "num_heads",
+      "dropout_rate",
+      "layer_norm_epsilon",
+      "initializer_factor",
+      "feed_forward_proj",
+      "vocab_size",
+      "pad_token_id",
+      "rope_theta",
+      "attn_implementation"
+    ]
+  },
+  "Chronos2ForecastingConfig": {
+    "editable_fields": [
+      "cls"
+    ]
+  }
+}
