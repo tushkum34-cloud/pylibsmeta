@@ -1,0 +1,1655 @@
+{
+  "PKCS7_OID": [],
+  "IN_APP_ARRAY": [],
+  "TRANSACTION_IDENTIFIER": [],
+  "ORIGINAL_TRANSACTION_IDENTIFIER": [],
+  "ReceiptUtility": {
+    "_decode_octet_string": [
+      "self",
+      "octet_string"
+    ],
+    "extract_transaction_id_from_app_receipt": [
+      "self",
+      "app_receipt"
+    ],
+    "extract_transaction_id_from_transaction_receipt": [
+      "self",
+      "transaction_receipt"
+    ]
+  },
+  "AdvancedCommerceInAppRequest": {
+    "__init__": [
+      "self"
+    ]
+  },
+  "JWSSignatureCreator": {
+    "__init__": [
+      "self",
+      "audience",
+      "signing_key",
+      "key_id",
+      "issuer_id",
+      "bundle_id"
+    ],
+    "_create_signature": [
+      "self",
+      "feature_specific_claims"
+    ]
+  },
+  "PromotionalOfferV2SignatureCreator": {
+    "__init__": [
+      "self",
+      "signing_key",
+      "key_id",
+      "issuer_id",
+      "bundle_id"
+    ],
+    "create_signature": [
+      "self",
+      "product_id",
+      "offer_identifier",
+      "transaction_id"
+    ]
+  },
+  "IntroductoryOfferEligibilitySignatureCreator": {
+    "__init__": [
+      "self",
+      "signing_key",
+      "key_id",
+      "issuer_id",
+      "bundle_id"
+    ],
+    "create_signature": [
+      "self",
+      "product_id",
+      "allow_introductory_offer",
+      "transaction_id"
+    ]
+  },
+  "AdvancedCommerceInAppSignatureCreator": {
+    "__init__": [
+      "self",
+      "signing_key",
+      "key_id",
+      "issuer_id",
+      "bundle_id"
+    ],
+    "create_signature": [
+      "self",
+      "advanced_commerce_in_app_request"
+    ]
+  },
+  "PromotionalOfferSignatureCreator": {
+    "__init__": [
+      "self",
+      "signing_key",
+      "key_id",
+      "bundle_id"
+    ],
+    "create_signature": [
+      "self",
+      "product_identifier",
+      "subscription_offer_id",
+      "application_username",
+      "nonce",
+      "timestamp"
+    ]
+  },
+  "T": [],
+  "SignedDataVerifier": {
+    "__init__": [
+      "self",
+      "root_certificates",
+      "enable_online_checks",
+      "environment",
+      "bundle_id",
+      "app_apple_id"
+    ],
+    "verify_and_decode_renewal_info": [
+      "self",
+      "signed_renewal_info"
+    ],
+    "verify_and_decode_transaction": [
+      "self",
+      "signed_transaction"
+    ],
+    "verify_and_decode_notification": [
+      "self",
+      "signed_payload"
+    ],
+    "_verify_notification": [
+      "self",
+      "bundle_id",
+      "app_apple_id",
+      "environment"
+    ],
+    "verify_and_decode_app_transaction": [
+      "self",
+      "signed_app_transaction"
+    ],
+    "verify_and_decode_realtime_request": [
+      "self",
+      "signed_payload"
+    ],
+    "_decode_and_structure_signed_object": [
+      "self",
+      "signed_obj",
+      "cl"
+    ],
+    "_decode_signed_object": [
+      "self",
+      "signed_obj"
+    ]
+  },
+  "_ChainVerifier": {
+    "MAXIMUM_CACHE_SIZE": [],
+    "CACHE_TIME_LIMIT": [],
+    "MAX_SKEW": [],
+    "__init__": [
+      "self",
+      "root_certificates",
+      "enable_strict_checks"
+    ],
+    "verify_chain": [
+      "self",
+      "certificates",
+      "perform_online_checks",
+      "effective_date"
+    ],
+    "_verify_chain_without_caching": [
+      "self",
+      "certificates",
+      "perform_online_checks",
+      "effective_date"
+    ],
+    "check_oid": [
+      "self",
+      "cert",
+      "oid"
+    ],
+    "check_ocsp_status": [
+      "self",
+      "cert",
+      "issuer",
+      "root"
+    ],
+    "get_cached_public_key": [
+      "self",
+      "certificates"
+    ],
+    "put_verified_public_key": [
+      "self",
+      "certificates",
+      "verified_public_key"
+    ]
+  },
+  "VerificationStatus": {
+    "OK": [],
+    "VERIFICATION_FAILURE": [],
+    "INVALID_APP_IDENTIFIER": [],
+    "INVALID_CERTIFICATE": [],
+    "INVALID_CHAIN_LENGTH": [],
+    "INVALID_CHAIN": [],
+    "INVALID_ENVIRONMENT": [],
+    "RETRYABLE_VERIFICATION_FAILURE": []
+  },
+  "VerificationException": {
+    "__init__": [
+      "self",
+      "status"
+    ]
+  },
+  "APIError": {
+    "GENERAL_BAD_REQUEST": [],
+    "INVALID_APP_IDENTIFIER": [],
+    "INVALID_LIMIT": [],
+    "INVALID_REQUEST_REVISION": [],
+    "INVALID_TRANSACTION_ID": [],
+    "INVALID_ORIGINAL_TRANSACTION_ID": [],
+    "INVALID_EXTEND_BY_DAYS": [],
+    "INVALID_EXTEND_REASON_CODE": [],
+    "INVALID_REQUEST_IDENTIFIER": [],
+    "START_DATE_TOO_FAR_IN_PAST": [],
+    "START_DATE_AFTER_END_DATE": [],
+    "INVALID_PAGINATION_TOKEN": [],
+    "INVALID_START_DATE": [],
+    "INVALID_END_DATE": [],
+    "PAGINATION_TOKEN_EXPIRED": [],
+    "INVALID_NOTIFICATION_TYPE": [],
+    "MULTIPLE_FILTERS_SUPPLIED": [],
+    "INVALID_TEST_NOTIFICATION_TOKEN": [],
+    "INVALID_SORT": [],
+    "INVALID_PRODUCT_TYPE": [],
+    "INVALID_PRODUCT_ID": [],
+    "INVALID_SUBSCRIPTION_GROUP_IDENTIFIER": [],
+    "INVALID_EXCLUDE_REVOKED": [],
+    "INVALID_IN_APP_OWNERSHIP_TYPE": [],
+    "INVALID_EMPTY_STOREFRONT_COUNTRY_CODE_LIST": [],
+    "INVALID_STOREFRONT_COUNTRY_CODE": [],
+    "INVALID_REVOKED": [],
+    "INVALID_STATUS": [],
+    "INVALID_ACCOUNT_TENURE": [],
+    "INVALID_APP_ACCOUNT_TOKEN": [],
+    "INVALID_CONSUMPTION_STATUS": [],
+    "INVALID_CUSTOMER_CONSENTED": [],
+    "INVALID_DELIVERY_STATUS": [],
+    "INVALID_LIFETIME_DOLLARS_PURCHASED": [],
+    "INVALID_LIFETIME_DOLLARS_REFUNDED": [],
+    "INVALID_PLATFORM": [],
+    "INVALID_PLAY_TIME": [],
+    "INVALID_SAMPLE_CONTENT_PROVIDED": [],
+    "INVALID_USER_STATUS": [],
+    "INVALID_TRANSACTION_NOT_CONSUMABLE": [],
+    "INVALID_REFUND_PREFERENCE": [],
+    "INVALID_TRANSACTION_TYPE_NOT_SUPPORTED": [],
+    "APP_TRANSACTION_ID_NOT_SUPPORTED": [],
+    "INVALID_CURRENCY": [],
+    "ONE_ITEM_NEEDED_IN_MODIFY": [],
+    "NULL_REQUEST_INFO": [],
+    "NULL_REQUEST_REFERENCE_ID": [],
+    "INVALID_REQUEST_REFERENCE_ID": [],
+    "INVALID_CONSISTENCY_TOKEN": [],
+    "NULL_VERSION": [],
+    "UNEXPECTED_VERSION": [],
+    "NULL_TRANSACTION_ID": [],
+    "NEGATIVE_PRICE": [],
+    "SKU_LENGTH_EXCEEDED": [],
+    "DESCRIPTION_LENGTH_EXCEEDED": [],
+    "DISPLAY_NAME_LENGTH_EXCEEDED": [],
+    "NEGATIVE_PRORATED_PRICE": [],
+    "NULL_OFFER_PERIOD": [],
+    "NULL_PERIOD_COUNT": [],
+    "PERIOD_COUNT_NOT_POSITIVE": [],
+    "NULL_REASON": [],
+    "INVALID_PREVIOUS_TRANSACTION_ID": [],
+    "REPEATED_REQUEST_REFERENCE_ID": [],
+    "NULL_CURRENCY": [],
+    "NULL_TAX_CODE": [],
+    "NULL_STOREFRONT": [],
+    "NULL_ITEMS": [],
+    "NULL_ITEM": [],
+    "NULL_DESCRIPTORS": [],
+    "NULL_PERIOD": [],
+    "NULL_SKU": [],
+    "NULL_DISPLAY_NAME": [],
+    "NULL_DESCRIPTION": [],
+    "NULL_PRICE": [],
+    "NULL_RETAIN_BILLING_CYCLE": [],
+    "NULL_EFFECTIVE": [],
+    "NULL_NEW_SKU": [],
+    "INVALID_PREVIOUS_SUBSCRIPTION": [],
+    "PRODUCT_ALREADY_EXISTS": [],
+    "INVALID_PRODUCT_CHANGES": [],
+    "INVALID_SALABLE": [],
+    "INVALID_SALABLE_DURATION": [],
+    "INVALID_DISPLAY_NAME": [],
+    "INVALID_DESCRIPTION": [],
+    "INVALID_PRODUCT": [],
+    "INVALID_SKU": [],
+    "INVALID_REFUND_TYPE": [],
+    "INVALID_REFUND_REASON": [],
+    "INVALID_CHANGE_REASON": [],
+    "INVALID_OFFER_REASON": [],
+    "INVALID_TAX_PRODUCT_CODE": [],
+    "INVALID_OFFER_PERIOD": [],
+    "INVALID_OFFER_PERIOD_COUNT": [],
+    "INVALID_RENEWAL_PERIOD": [],
+    "INVALID_RENEWAL_PRICE": [],
+    "INVALID_AMOUNT": [],
+    "MISMATCHED_STOREFRONT": [],
+    "MISSING_PRICING_CONFIG_FOR_STOREFRONT": [],
+    "OPERATION_NOT_ALLOWED": [],
+    "MORE_ITEMS_THAN_ALLOWED": [],
+    "MORE_OFFERS_THAN_ALLOWED": [],
+    "EMPTY_ADD_CHANGE_ITEMS": [],
+    "MISSING_UPDATED_ITEMS_WITH_PERIOD_CHANGE": [],
+    "PERIOD_RESET_WITH_RETAIN_BILLING_CYCLE": [],
+    "PERIOD_CHANGE_EFFECTIVE_CONFLICT": [],
+    "MULTIPLE_OPERATIONS_ON_SINGLE_SKU": [],
+    "REMOVE_ITEMS_WITHOUT_ADD_OR_CHANGE_ITEMS": [],
+    "REMOVE_ITEM_NOT_FOUND": [],
+    "CHANGE_ITEM_NOT_FOUND": [],
+    "MISALIGNED_BILLING_CYCLE": [],
+    "BILLING_CYCLE_RESET_WITH_EFFECTIVE_LATER": [],
+    "PERIOD_CHANGE_IMMEDIATE_WITH_EFFECTIVE_AT_NEXT_BILLING_CYCLE": [],
+    "MULTIPLE_PRICES": [],
+    "INVALID_PRORATED_PRICE": [],
+    "INVALID_OFFER_PRICE": [],
+    "NULL_REFUND_AMOUNT": [],
+    "NEGATIVE_REFUND_AMOUNT": [],
+    "REFUND_AMOUNT_WITHOUT_CUSTOM": [],
+    "NULL_REFUND_REASON": [],
+    "NULL_REFUND_TYPE": [],
+    "SIMULATE_REFUND_DECLINE_ONLY_IN_SANDBOX": [],
+    "NULL_REFUND_RISKING": [],
+    "AT_LEAST_ONE_ITEM": [],
+    "INVALID_IMAGE": [],
+    "HEADER_TOO_LONG": [],
+    "BODY_TOO_LONG": [],
+    "INVALID_LOCALE": [],
+    "AT_LEAST_ONE_OF_DISPLAY_NAME_OR_DESCRIPTION": [],
+    "NULL_TARGET_PRODUCT_ID": [],
+    "INVALID_TARGET_PRODUCT_ID": [],
+    "REMOVAL_ALL_NOT_ALLOWED": [],
+    "NULL_CURRENT_SKU": [],
+    "CURRENT_SKU_LENGTH_EXCEEDED": [],
+    "NULL_ADVANCED_COMMERCE_DATA": [],
+    "INVALID_OPERATION": [],
+    "MALFORMED_PAYLOAD": [],
+    "INVALID_SIGNATURE": [],
+    "ALT_TEXT_TOO_LONG": [],
+    "SUBSCRIPTION_ALREADY_MIGRATED": [],
+    "OFFER_PREVENTS_ITEM_MID_CYCLE_CHANGE": [],
+    "PRICE_CHANGE_NOT_SUPPORTED_THROUGH_MODIFY_ITEMS": [],
+    "ITEM_LIMIT_EXCEEDED": [],
+    "PENDING_CHANGES_MISMATCH": [],
+    "PENDING_REFUND": [],
+    "PRORATED_ONLY_LATEST_TRANSACTION": [],
+    "INVALID_APP_ACCOUNT_TOKEN_UUID": [],
+    "PARTIAL_SIMULATE_REFUND_DECLINE": [],
+    "FAMILY_TRANSACTION_NOT_SUPPORTED": [],
+    "REVOKE_ON_INACTIVE_SUBSCRIPTION": [],
+    "TRANSACTION_ID_IS_NOT_ORIGINAL_TRANSACTION_ID": [],
+    "INVALID_QUANTITY": [],
+    "DEPENDENT_SKUS_CANNOT_BE_SHARED": [],
+    "DEPENDENT_SKUS_CANNOT_BE_CHAINED": [],
+    "ITEM_CANNOT_BE_SPECIFIED_MULTIPLE_TIMES": [],
+    "PRICE_CHANGE_CANNOT_BE_ISSUED_WHEN_ALREADY_COMMUNICATED": [],
+    "CONSUMPTION_PERCENTAGE_OUT_OF_RANGE": [],
+    "UNDELIVERED_CONSUMPTION_PERCENTAGE_NON_ZERO": [],
+    "CONSUMPTION_PERCENTAGE_AUTO_RENEWABLE_SUBSCRIPTION": [],
+    "ADVANCED_COMMERCE_TRANSACTION_NOT_SUPPORTED": [],
+    "INVALID_PERFORMANCE_TEST_REQUEST": [],
+    "INVALID_REQUEST_ID": [],
+    "EXISTING_PERFORMANCE_TEST_RUN": [],
+    "INVALID_PRICE_FOR_CHANGE_ITEM_IN_PRICE_INCREASE": [],
+    "BAD_REQUEST_REALTIME_URL": [],
+    "BAD_REQUEST_IMAGE_SIZE": [],
+    "BAD_REQUEST_TOO_MANY_BULLET_POINTS": [],
+    "BAD_REQUEST_BULLET_POINT_TEXT_TOO_LONG": [],
+    "INVALID_SKU_PROVIDED_MUST_BE_CURRENT_SKU_SET_TO_RENEW": [],
+    "ACA_PRICE_INCREASE_IS_NOT_CURRENTLY_SUPPORTED_IN_INDIA": [],
+    "INVALID_PRORATED_PRICE_FOR_CHANGE_ITEM_WITH_EFFECTIVE_LATER": [],
+    "FREE_TRIAL_OFFER_MUST_USE_PERIOD_COUNT_OF_ONE": [],
+    "BAD_REQUEST_ABOVE_IMAGE_REQUIRES_AN_IMAGE": [],
+    "INVALID_GROUP_ID": [],
+    "INVALID_ASSIGNED_TRANSACTION_NOT_SUPPORTED": [],
+    "DUPLICATE_SKU_IN_REQUEST": [],
+    "BUNDLE_ITEM_PREVIOUS_TRANSACTION_ID_IS_BUNDLE": [],
+    "INVALID_PARTNER_INFO": [],
+    "BUNDLE_ITEMS_ON_NON_BUNDLE_PARENT": [],
+    "INVALID_TARGET_TRANSACTION_ID": [],
+    "STRUCTURAL_MISMATCH": [],
+    "ROOT_BUNDLE_ITEM_SKU_COLLISION": [],
+    "PREVIOUS_TRANSACTION_ID_ON_EXISTING_BUNDLE_ITEM": [],
+    "SELF_REFERENTIAL_PREVIOUS_TRANSACTION_ID": [],
+    "DUPLICATE_POST_STATE_SKU": [],
+    "BUNDLE_TRANSACTION_ID_NOT_SUPPORTED": [],
+    "BUNDLE_ITEM_REMOVAL_REQUIRES_NEXT_BILL_CYCLE": [],
+    "BUNDLE_ITEM_ADDITION_REQUIRES_IMMEDIATELY": [],
+    "BAD_REQUEST_INVALID_TEXT_FIELD": [],
+    "NO_AVAILABLE_SEATS": [],
+    "TOO_MANY_SEAT_PRICE_TIERS": [],
+    "INVALID_MAXIMUM_SEAT_QUANTITY": [],
+    "SEAT_PRICE_TIERS_NOT_DECREASING": [],
+    "SEAT_PRICE_TIERS_NOT_ALLOWED_FOR_BUNDLE": [],
+    "PRICE_NOT_ALLOWED_WITH_SEAT_PRICE_TIERS": [],
+    "TRANSACTION_NOT_DEV_MANAGED_GROUP": [],
+    "PRINCIPAL_APP_NOT_IN_BUNDLE": [],
+    "APP_APPLE_ID_REQUIRES_APPLE_PRODUCT_ID": [],
+    "NULL_PRINCIPAL_APP_APPLE_ID": [],
+    "FINAL_QUANTITY_AND_SEAT_PRICE_TIERS_NOT_PAIRED": [],
+    "INVALID_FINAL_QUANTITY": [],
+    "SEAT_DECREASE_NOT_ALLOWED": [],
+    "ADD_SEATS_MUST_BE_SOLE_CHANGE": [],
+    "ADD_SEATS_REQUIRES_IMMEDIATE_EFFECTIVE": [],
+    "SEAT_PRICE_TIERS_REQUIRED": [],
+    "CUSTOM_REFUND_WITH_REVOKE_NOT_ALLOWED_FOR_MULTI_SEAT_SUBSCRIPTION": [],
+    "INVALID_REVOKE_SEAT_QUANTITY": [],
+    "REVOKE_SEAT_QUANTITY_REQUIRES_MULTI_SEAT_SUBSCRIPTION": [],
+    "TRANSACTION_ID_MUST_BE_BUNDLE": [],
+    "METADATA_CHANGE_REQUIRES_NEXT_BILL_CYCLE": [],
+    "TOO_FEW_BUNDLE_ITEMS": [],
+    "TOO_MANY_BUNDLE_ITEMS": [],
+    "BUNDLE_TYPE_CHANGE_NOT_ALLOWED": [],
+    "SUBS_FOR_GROUPS_REQUIRES_LATEST_VERSION": [],
+    "BUNDLE_MIGRATE_SKU_MISMATCH": [],
+    "BUNDLE_MIGRATE_NOT_SUPPORTED": [],
+    "PRORATED_PRICE_NOT_ALLOWED_FOR_MULTI_SEAT_SUBSCRIPTION": [],
+    "UNAUTHORIZED": [],
+    "FORBIDDEN": [],
+    "SUBSCRIPTION_EXTENSION_INELIGIBLE": [],
+    "SUBSCRIPTION_MAX_EXTENSION": [],
+    "FAMILY_SHARED_SUBSCRIPTION_EXTENSION_INELIGIBLE": [],
+    "SUBSCRIPTION_DOES_NOT_EXIST": [],
+    "SUBSCRIPTION_ALREADY_EXISTS": [],
+    "SUBSCRIPTION_NOT_ELIGIBLE": [],
+    "SUBSCRIPTION_ALREADY_ACTIVE": [],
+    "PRODUCT_NOT_OWNED": [],
+    "MAXIMUM_NUMBER_OF_IMAGES_REACHED": [],
+    "INACTIVE_ACA_SUB": [],
+    "MAXIMUM_NUMBER_OF_MESSAGES_REACHED": [],
+    "MESSAGE_NOT_APPROVED": [],
+    "IMAGE_NOT_APPROVED": [],
+    "IMAGE_IN_USE": [],
+    "INSUFFICIENT_FUNDS": [],
+    "ALREADY_REFUNDED": [],
+    "STOREFRONT_CHANGE": [],
+    "PRODUCT_NOT_ELIGIBLE": [],
+    "TRANSACTION_NOT_REFUNDABLE": [],
+    "TRANSACTION_CANNOT_BE_REFUNDED_CONTACT_SUPPORT": [],
+    "FORBIDDEN_NO_PASSING_TEST": [],
+    "MIGRATION_NOT_ALLOWED_WHEN_PRICE_INCREASE_COMMUNICATED": [],
+    "ASSIGNED_SUBSCRIPTION_EXTENSION_INELIGIBLE": [],
+    "REACTIVATION_OF_MIGRATED_SUBSCRIPTION_NOT_ALLOWED": [],
+    "REACTIVATION_OF_BUNDLE_ITEM_NOT_ALLOWED": [],
+    "REVOKE_OF_BUNDLE_ITEM_NOT_ALLOWED": [],
+    "REFUND_OF_BUNDLE_ITEM_NOT_ALLOWED": [],
+    "CANCEL_OF_BUNDLE_ITEM_NOT_ALLOWED": [],
+    "CHANGE_PRICE_OF_BUNDLE_ITEM_NOT_ALLOWED": [],
+    "FORBIDDEN_APP_NOT_BUNDLE_PRINCIPAL_APP": [],
+    "SUBSCRIPTION_ALREADY_CANCELLED": [],
+    "SUBSCRIPTION_NOT_ACTIVE": [],
+    "CHANGE_METADATA_OF_BUNDLE_ITEM_NOT_ALLOWED": [],
+    "MODIFY_OF_BUNDLE_ITEM_NOT_ALLOWED": [],
+    "MIGRATION_INVITATION_MODE_CHANGE_NOT_ALLOWED": [],
+    "NOT_FOUND": [],
+    "ACCOUNT_NOT_FOUND": [],
+    "ACCOUNT_NOT_FOUND_RETRYABLE": [],
+    "APP_NOT_FOUND": [],
+    "APP_NOT_FOUND_RETRYABLE": [],
+    "ORIGINAL_TRANSACTION_ID_NOT_FOUND": [],
+    "ORIGINAL_TRANSACTION_ID_NOT_FOUND_RETRYABLE": [],
+    "SERVER_NOTIFICATION_URL_NOT_FOUND": [],
+    "TEST_NOTIFICATION_NOT_FOUND": [],
+    "STATUS_REQUEST_NOT_FOUND": [],
+    "TRANSACTION_ID_NOT_FOUND": [],
+    "IMAGE_NOT_FOUND": [],
+    "MESSAGE_NOT_FOUND": [],
+    "PRODUCT_NOT_FOUND": [],
+    "PERFORMANCE_TEST_RUN_NOT_FOUND": [],
+    "APP_TRANSACTION_DOES_NOT_EXIST": [],
+    "DEFAULT_MESSAGE_NOT_FOUND": [],
+    "REALTIME_URL_NOT_FOUND": [],
+    "GROUP_NOT_FOUND": [],
+    "APP_TRANSACTION_ID_NOT_FOUND": [],
+    "SEAT_CLAIM_ID_NOT_FOUND": [],
+    "IMAGE_ALREADY_EXISTS": [],
+    "MESSAGE_ALREADY_EXISTS": [],
+    "RATE_LIMIT_EXCEEDED": [],
+    "GENERAL_INTERNAL": [],
+    "GENERAL_INTERNAL_RETRYABLE": []
+  },
+  "APIException": {
+    "__init__": [
+      "self",
+      "http_status_code",
+      "raw_api_error",
+      "error_message",
+      "headers"
+    ]
+  },
+  "_RETRY_AFTER_PATTERN": [],
+  "_parse_retry_after": [
+    "retry_after_values"
+  ],
+  "_encode_path_segment": [
+    "path_segment"
+  ],
+  "_path": [
+    "template"
+  ],
+  "GetTransactionHistoryVersion": {
+    "V1": [],
+    "V2": []
+  },
+  "BaseAppStoreServerAPIClient": {
+    "__init__": [
+      "self",
+      "signing_key",
+      "key_id",
+      "issuer_id",
+      "bundle_id",
+      "environment"
+    ],
+    "_generate_token": [
+      "self"
+    ],
+    "_get_full_url": [
+      "self",
+      "path"
+    ],
+    "_get_headers": [
+      "self"
+    ],
+    "_get_request_json": [
+      "self",
+      "body"
+    ],
+    "_normalize_headers": [
+      "self",
+      "headers"
+    ],
+    "_parse_response": [
+      "self",
+      "status_code",
+      "headers",
+      "json_supplier",
+      "destination_class"
+    ]
+  },
+  "AppStoreServerAPIClient": {
+    "__init__": [
+      "self",
+      "signing_key",
+      "key_id",
+      "issuer_id",
+      "bundle_id",
+      "environment"
+    ],
+    "_make_request": [
+      "self",
+      "path",
+      "method",
+      "queryParameters",
+      "body",
+      "destination_class",
+      "content_type"
+    ],
+    "_execute_request": [
+      "self",
+      "method",
+      "url",
+      "params",
+      "headers",
+      "json",
+      "data"
+    ],
+    "extend_renewal_date_for_all_active_subscribers": [
+      "self",
+      "mass_extend_renewal_date_request"
+    ],
+    "extend_subscription_renewal_date": [
+      "self",
+      "original_transaction_id",
+      "extend_renewal_date_request"
+    ],
+    "get_all_subscription_statuses": [
+      "self",
+      "any_transaction_id",
+      "status"
+    ],
+    "get_refund_history": [
+      "self",
+      "any_transaction_id",
+      "revision"
+    ],
+    "get_status_of_subscription_renewal_date_extensions": [
+      "self",
+      "request_identifier",
+      "product_id"
+    ],
+    "get_test_notification_status": [
+      "self",
+      "test_notification_token"
+    ],
+    "get_notification_history": [
+      "self",
+      "pagination_token",
+      "notification_history_request"
+    ],
+    "get_transaction_history": [
+      "self",
+      "any_transaction_id",
+      "revision",
+      "transaction_history_request",
+      "version"
+    ],
+    "get_transaction_info": [
+      "self",
+      "transaction_id"
+    ],
+    "look_up_order_id": [
+      "self",
+      "order_id"
+    ],
+    "request_test_notification": [
+      "self"
+    ],
+    "send_consumption_data": [
+      "self",
+      "transaction_id",
+      "consumption_request"
+    ],
+    "send_consumption_information": [
+      "self",
+      "transaction_id",
+      "consumption_request"
+    ],
+    "set_app_account_token": [
+      "self",
+      "original_transaction_id",
+      "update_app_account_token_request"
+    ],
+    "upload_image": [
+      "self",
+      "image_identifier",
+      "image",
+      "image_size"
+    ],
+    "delete_image": [
+      "self",
+      "image_identifier"
+    ],
+    "get_image_list": [
+      "self"
+    ],
+    "upload_message": [
+      "self",
+      "message_identifier",
+      "upload_message_request_body"
+    ],
+    "delete_message": [
+      "self",
+      "message_identifier"
+    ],
+    "get_message_list": [
+      "self"
+    ],
+    "configure_default_message": [
+      "self",
+      "product_id",
+      "locale",
+      "default_configuration_request"
+    ],
+    "delete_default_message": [
+      "self",
+      "product_id",
+      "locale"
+    ],
+    "get_default_message": [
+      "self",
+      "product_id",
+      "locale"
+    ],
+    "configure_realtime_url": [
+      "self",
+      "realtime_url_request"
+    ],
+    "delete_realtime_url": [
+      "self"
+    ],
+    "get_realtime_url": [
+      "self"
+    ],
+    "initiate_performance_test": [
+      "self",
+      "performance_test_request"
+    ],
+    "get_performance_test_results": [
+      "self",
+      "request_id"
+    ],
+    "get_app_transaction_info": [
+      "self",
+      "any_transaction_id"
+    ],
+    "finish_transaction": [
+      "self",
+      "transaction_id"
+    ],
+    "change_subscription_price": [
+      "self",
+      "transaction_id",
+      "subscription_price_change_request"
+    ],
+    "change_subscription_price_v1": [
+      "self",
+      "transaction_id",
+      "subscription_price_change_request"
+    ],
+    "cancel_subscription": [
+      "self",
+      "transaction_id",
+      "subscription_cancel_request"
+    ],
+    "revoke_subscription": [
+      "self",
+      "transaction_id",
+      "subscription_revoke_request"
+    ],
+    "request_transaction_refund": [
+      "self",
+      "transaction_id",
+      "request_refund_request"
+    ],
+    "request_transaction_refund_v1": [
+      "self",
+      "transaction_id",
+      "request_refund_request"
+    ],
+    "change_subscription_metadata": [
+      "self",
+      "transaction_id",
+      "subscription_change_metadata_request"
+    ],
+    "change_subscription_metadata_v1": [
+      "self",
+      "transaction_id",
+      "subscription_change_metadata_request"
+    ],
+    "migrate_subscription_to_advanced_commerce_api": [
+      "self",
+      "transaction_id",
+      "subscription_migrate_request"
+    ],
+    "migrate_subscription_to_advanced_commerce_api_v1": [
+      "self",
+      "transaction_id",
+      "subscription_migrate_request"
+    ],
+    "get_bundle_items_details": [
+      "self",
+      "transaction_id"
+    ],
+    "get_customer_groups": [
+      "self",
+      "any_transaction_id"
+    ],
+    "get_group_members": [
+      "self",
+      "group_id",
+      "pagination_token",
+      "limit"
+    ],
+    "get_seat_info": [
+      "self",
+      "original_transaction_id"
+    ],
+    "claim_seat": [
+      "self",
+      "original_transaction_id",
+      "claim_seat_request"
+    ],
+    "unclaim_seat": [
+      "self",
+      "original_transaction_id",
+      "seat_claim_id"
+    ],
+    "associate_seat": [
+      "self",
+      "original_transaction_id",
+      "seat_claim_id",
+      "associate_seat_request"
+    ]
+  },
+  "AsyncAppStoreServerAPIClient": {
+    "__init__": [
+      "self",
+      "signing_key",
+      "key_id",
+      "issuer_id",
+      "bundle_id",
+      "environment"
+    ],
+    "async_close": [
+      "self"
+    ],
+    "_normalize_headers": [
+      "self",
+      "headers"
+    ],
+    "_make_request": [
+      "self",
+      "path",
+      "method",
+      "queryParameters",
+      "body",
+      "destination_class",
+      "content_type"
+    ],
+    "_execute_request": [
+      "self",
+      "method",
+      "url",
+      "params",
+      "headers",
+      "json",
+      "data"
+    ],
+    "extend_renewal_date_for_all_active_subscribers": [
+      "self",
+      "mass_extend_renewal_date_request"
+    ],
+    "extend_subscription_renewal_date": [
+      "self",
+      "original_transaction_id",
+      "extend_renewal_date_request"
+    ],
+    "get_all_subscription_statuses": [
+      "self",
+      "any_transaction_id",
+      "status"
+    ],
+    "get_refund_history": [
+      "self",
+      "any_transaction_id",
+      "revision"
+    ],
+    "get_status_of_subscription_renewal_date_extensions": [
+      "self",
+      "request_identifier",
+      "product_id"
+    ],
+    "get_test_notification_status": [
+      "self",
+      "test_notification_token"
+    ],
+    "get_notification_history": [
+      "self",
+      "pagination_token",
+      "notification_history_request"
+    ],
+    "get_transaction_history": [
+      "self",
+      "any_transaction_id",
+      "revision",
+      "transaction_history_request",
+      "version"
+    ],
+    "get_transaction_info": [
+      "self",
+      "transaction_id"
+    ],
+    "look_up_order_id": [
+      "self",
+      "order_id"
+    ],
+    "request_test_notification": [
+      "self"
+    ],
+    "send_consumption_data": [
+      "self",
+      "transaction_id",
+      "consumption_request"
+    ],
+    "send_consumption_information": [
+      "self",
+      "transaction_id",
+      "consumption_request"
+    ],
+    "set_app_account_token": [
+      "self",
+      "original_transaction_id",
+      "update_app_account_token_request"
+    ],
+    "upload_image": [
+      "self",
+      "image_identifier",
+      "image",
+      "image_size"
+    ],
+    "delete_image": [
+      "self",
+      "image_identifier"
+    ],
+    "get_image_list": [
+      "self"
+    ],
+    "upload_message": [
+      "self",
+      "message_identifier",
+      "upload_message_request_body"
+    ],
+    "delete_message": [
+      "self",
+      "message_identifier"
+    ],
+    "get_message_list": [
+      "self"
+    ],
+    "configure_default_message": [
+      "self",
+      "product_id",
+      "locale",
+      "default_configuration_request"
+    ],
+    "delete_default_message": [
+      "self",
+      "product_id",
+      "locale"
+    ],
+    "get_default_message": [
+      "self",
+      "product_id",
+      "locale"
+    ],
+    "configure_realtime_url": [
+      "self",
+      "realtime_url_request"
+    ],
+    "delete_realtime_url": [
+      "self"
+    ],
+    "get_realtime_url": [
+      "self"
+    ],
+    "initiate_performance_test": [
+      "self",
+      "performance_test_request"
+    ],
+    "get_performance_test_results": [
+      "self",
+      "request_id"
+    ],
+    "get_app_transaction_info": [
+      "self",
+      "any_transaction_id"
+    ],
+    "finish_transaction": [
+      "self",
+      "transaction_id"
+    ],
+    "change_subscription_price": [
+      "self",
+      "transaction_id",
+      "subscription_price_change_request"
+    ],
+    "change_subscription_price_v1": [
+      "self",
+      "transaction_id",
+      "subscription_price_change_request"
+    ],
+    "cancel_subscription": [
+      "self",
+      "transaction_id",
+      "subscription_cancel_request"
+    ],
+    "revoke_subscription": [
+      "self",
+      "transaction_id",
+      "subscription_revoke_request"
+    ],
+    "request_transaction_refund": [
+      "self",
+      "transaction_id",
+      "request_refund_request"
+    ],
+    "request_transaction_refund_v1": [
+      "self",
+      "transaction_id",
+      "request_refund_request"
+    ],
+    "change_subscription_metadata": [
+      "self",
+      "transaction_id",
+      "subscription_change_metadata_request"
+    ],
+    "change_subscription_metadata_v1": [
+      "self",
+      "transaction_id",
+      "subscription_change_metadata_request"
+    ],
+    "migrate_subscription_to_advanced_commerce_api": [
+      "self",
+      "transaction_id",
+      "subscription_migrate_request"
+    ],
+    "migrate_subscription_to_advanced_commerce_api_v1": [
+      "self",
+      "transaction_id",
+      "subscription_migrate_request"
+    ],
+    "get_bundle_items_details": [
+      "self",
+      "transaction_id"
+    ],
+    "get_customer_groups": [
+      "self",
+      "any_transaction_id"
+    ],
+    "get_group_members": [
+      "self",
+      "group_id",
+      "pagination_token",
+      "limit"
+    ],
+    "get_seat_info": [
+      "self",
+      "original_transaction_id"
+    ],
+    "claim_seat": [
+      "self",
+      "original_transaction_id",
+      "claim_seat_request"
+    ],
+    "unclaim_seat": [
+      "self",
+      "original_transaction_id",
+      "seat_claim_id"
+    ],
+    "associate_seat": [
+      "self",
+      "original_transaction_id",
+      "seat_claim_id",
+      "associate_seat_request"
+    ]
+  },
+  "AdvancedCommerceSubscriptionPriceChangeResponse": {
+    "__init__": [
+      "self"
+    ]
+  },
+  "AdvancedCommerceBundleItem": {},
+  "CheckTestNotificationResponse": {},
+  "BillingPlanType": {
+    "BILLED_UPFRONT": [],
+    "MONTHLY": []
+  },
+  "AdvancedCommerceOffer": {},
+  "RefundPreference": {
+    "DECLINE": [],
+    "GRANT_FULL": [],
+    "GRANT_PRORATED": []
+  },
+  "ExternalPurchaseToken": {},
+  "AdvancedCommercePeriod": {
+    "P1W": [],
+    "P1M": [],
+    "P2M": [],
+    "P3M": [],
+    "P6M": [],
+    "P1Y": []
+  },
+  "AdvancedCommerceOfferV1": {},
+  "RenewalCommitmentInfo": {},
+  "AdvancedCommerceSubscriptionMigrateRenewalItem": {},
+  "NotificationHistoryResponseItem": {},
+  "AdvancedCommercePartner": {},
+  "AdvancedCommercePriceIncreaseInfoStatus": {
+    "SCHEDULED": [],
+    "PENDING": [],
+    "ACCEPTED": []
+  },
+  "GetMessageListResponse": {},
+  "AdvancedCommerceBundleItemsDetailsResponse": {},
+  "ExpirationIntent": {
+    "CUSTOMER_CANCELLED": [],
+    "BILLING_ERROR": [],
+    "CUSTOMER_DID_NOT_CONSENT_TO_PRICE_INCREASE": [],
+    "PRODUCT_NOT_AVAILABLE": [],
+    "OTHER": [],
+    "LEFT_SUBSCRIPTION_BUNDLE": []
+  },
+  "OfferDiscountType": {
+    "FREE_TRIAL": [],
+    "PAY_AS_YOU_GO": [],
+    "PAY_UP_FRONT": [],
+    "ONE_TIME": []
+  },
+  "AdvancedCommerceRequest": {},
+  "TransactionMultiSeatInfo": {},
+  "AdvancedCommerceSubscriptionMigrateItemV1": {},
+  "PerformanceTestResponseTimes": {},
+  "NotificationHistoryRequest": {},
+  "UploadMessageImage": {},
+  "AdvancedCommerceRequestRefundItem": {},
+  "AdvancedCommerceSubscriptionMigrateItem": {},
+  "AdvancedCommerceRenewalInfo": {},
+  "UnclaimInfo": {},
+  "Platform": {
+    "UNDECLARED": [],
+    "APPLE": [],
+    "NON_APPLE": []
+  },
+  "AdvancedCommerceOneTimeChargeCreateRequest": {},
+  "AdvancedCommerceSubscriptionChangeMetadataRequest": {},
+  "UpdateAppAccountTokenRequest": {},
+  "PerformanceTestResponse": {},
+  "HistoryResponse": {},
+  "AdvancedCommerceSubscriptionRevokeRequest": {},
+  "AdvancedCommerceSubscriptionModifyInAppRequest": {},
+  "Subtype": {
+    "ACCEPTED": [],
+    "ACTIVE_TOKEN_REMINDER": [],
+    "AUTO_RENEW_DISABLED": [],
+    "AUTO_RENEW_ENABLED": [],
+    "BILLING_RECOVERY": [],
+    "BILLING_RETRY": [],
+    "BUNDLE_PLAN_CHANGE": [],
+    "CREATED": [],
+    "DECREASE_QUANTITY": [],
+    "DOWNGRADE": [],
+    "FAILURE": [],
+    "GRACE_PERIOD": [],
+    "INCREASE_QUANTITY": [],
+    "INITIAL_BUY": [],
+    "PENDING": [],
+    "PRICE_INCREASE": [],
+    "PRODUCT_NOT_FOR_SALE": [],
+    "RESUBSCRIBE": [],
+    "SEATS": [],
+    "SUMMARY": [],
+    "UPGRADE": [],
+    "UNREPORTED": [],
+    "VOLUNTARY": []
+  },
+  "AdvancedCommerceSubscriptionReactivateInAppRequest": {},
+  "LifetimeDollarsPurchased": {
+    "UNDECLARED": [],
+    "ZERO_DOLLARS": [],
+    "ONE_CENT_TO_FORTY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "FIFTY_DOLLARS_TO_NINETY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "ONE_HUNDRED_DOLLARS_TO_FOUR_HUNDRED_NINETY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "FIVE_HUNDRED_DOLLARS_TO_NINE_HUNDRED_NINETY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "ONE_THOUSAND_DOLLARS_TO_ONE_THOUSAND_NINE_HUNDRED_NINETY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "TWO_THOUSAND_DOLLARS_OR_GREATER": []
+  },
+  "TransactionCommitmentInfo": {},
+  "RenewalBillingPlanType": {
+    "BILLED_UPFRONT": [],
+    "MONTHLY": []
+  },
+  "GetSeatInfoResponse": {},
+  "OfferType": {
+    "INTRODUCTORY_OFFER": [],
+    "PROMOTIONAL_OFFER": [],
+    "OFFER_CODE": [],
+    "WIN_BACK_OFFER": [],
+    "RETENTION_OFFER": []
+  },
+  "AdvancedCommerceSubscriptionCreateItem": {},
+  "NotificationTypeV2": {
+    "CONSUMPTION_REQUEST": [],
+    "DID_CHANGE_RENEWAL_PREF": [],
+    "DID_CHANGE_RENEWAL_STATUS": [],
+    "DID_FAIL_TO_RENEW": [],
+    "DID_RENEW": [],
+    "EXPIRED": [],
+    "EXTERNAL_PURCHASE_TOKEN": [],
+    "GRACE_PERIOD_EXPIRED": [],
+    "METADATA_UPDATE": [],
+    "MIGRATION": [],
+    "OFFER_REDEEMED": [],
+    "ONE_TIME_CHARGE": [],
+    "PRICE_CHANGE": [],
+    "PRICE_INCREASE": [],
+    "REFUND": [],
+    "REFUND_DECLINED": [],
+    "REFUND_REVERSED": [],
+    "RENEWAL_EXTENDED": [],
+    "RENEWAL_EXTENSION": [],
+    "RESCIND_CONSENT": [],
+    "REVOKE": [],
+    "SUBSCRIBED": [],
+    "TEST": [],
+    "UNCLAIM_SEATS": []
+  },
+  "RealtimeUrlRequest": {},
+  "RevocationType": {
+    "REFUND_FULL": [],
+    "REFUND_PRORATED": [],
+    "FAMILY_REVOKE": [],
+    "ASSIGNMENT_REVOKE": []
+  },
+  "AdvancedCommerceRefundReason": {
+    "UNINTENDED_PURCHASE": [],
+    "FULFILLMENT_ISSUE": [],
+    "UNSATISFIED_WITH_PURCHASE": [],
+    "LEGAL": [],
+    "OTHER": [],
+    "MODIFY_ITEMS_REFUND": [],
+    "SIMULATE_REFUND_DECLINE": []
+  },
+  "AdvancedCommerceSubscriptionChangeMetadataItem": {},
+  "GetMessageListResponseItem": {},
+  "PromotionalOfferSignatureV1": {},
+  "ConsumptionRequest": {},
+  "Message": {},
+  "ImageSize": {
+    "FULL_SIZE": [],
+    "UNIVERSAL_ASSET": [],
+    "BULLET_POINT": []
+  },
+  "UserStatus": {
+    "UNDECLARED": [],
+    "ACTIVE": [],
+    "SUSPENDED": [],
+    "TERMINATED": [],
+    "LIMITED_ACCESS": []
+  },
+  "RealtimeResponseBody": {},
+  "PlayTime": {
+    "UNDECLARED": [],
+    "ZERO_TO_FIVE_MINUTES": [],
+    "FIVE_TO_SIXTY_MINUTES": [],
+    "ONE_TO_SIX_HOURS": [],
+    "SIX_HOURS_TO_TWENTY_FOUR_HOURS": [],
+    "ONE_DAY_TO_FOUR_DAYS": [],
+    "FOUR_DAYS_TO_SIXTEEN_DAYS": [],
+    "OVER_SIXTEEN_DAYS": []
+  },
+  "PromotionalOffer": {},
+  "AdvancedCommerceSubscriptionChangeMetadataDescriptors": {},
+  "AdvancedCommerceEffective": {
+    "IMMEDIATELY": [],
+    "NEXT_BILL_CYCLE": []
+  },
+  "ConsumptionRequestReason": {
+    "UNINTENDED_PURCHASE": [],
+    "FULFILLMENT_ISSUE": [],
+    "UNSATISFIED_WITH_PURCHASE": [],
+    "LEGAL": [],
+    "OTHER": []
+  },
+  "SendAttemptItem": {},
+  "AdvancedCommerceSubscriptionChangeMetadataResponse": {
+    "__init__": [
+      "self"
+    ]
+  },
+  "AppTransactionInfoResponse": {},
+  "AdvancedCommerceRefund": {},
+  "GroupEntry": {},
+  "AdvancedCommerceSubscriptionPriceChangeItem": {},
+  "LastTransactionsItem": {},
+  "NotificationHistoryResponse": {},
+  "MultiSeatPriceTier": {},
+  "ResponseBodyV2DecodedPayload": {},
+  "AdditionalTransactionReason": {
+    "SEAT_ADDITION": []
+  },
+  "AdvancedCommerceMigrateBundleItem": {},
+  "AdvancedCommerceSubscriptionReactivateItem": {},
+  "AdvancedCommerceSubscriptionPriceChangeRequest": {},
+  "AdvancedCommerceTransactionsResponse": {},
+  "TokenType": {
+    "ACQUISITION": [],
+    "SERVICES": [],
+    "CORE_TECHNOLOGY": []
+  },
+  "AdvancedCommerceSubscriptionModifyRemoveItem": {},
+  "PerformanceTestStatus": {
+    "PENDING": [],
+    "PASS": [],
+    "FAIL": []
+  },
+  "GroupMemberEntry": {},
+  "OrderLookupStatus": {
+    "VALID": [],
+    "INVALID": []
+  },
+  "ExtendRenewalDateResponse": {},
+  "AbstractAdvancedCommerceBaseItem": {},
+  "ConsumptionRequestV1": {},
+  "AbstractAdvancedCommerceInAppRequest": {},
+  "AdvancedCommerceSubscriptionCancelRequest": {},
+  "AdvancedCommerceBundleTransaction": {},
+  "SendTestNotificationResponse": {},
+  "AdvancedCommerceReason": {
+    "UPGRADE": [],
+    "DOWNGRADE": [],
+    "APPLY_OFFER": []
+  },
+  "Type": {
+    "AUTO_RENEWABLE_SUBSCRIPTION": [],
+    "NON_CONSUMABLE": [],
+    "CONSUMABLE": [],
+    "NON_RENEWING_SUBSCRIPTION": []
+  },
+  "AdvancedCommerceTransactionItem": {},
+  "AccountTenure": {
+    "UNDECLARED": [],
+    "ZERO_TO_THREE_DAYS": [],
+    "THREE_DAYS_TO_TEN_DAYS": [],
+    "TEN_DAYS_TO_THIRTY_DAYS": [],
+    "THIRTY_DAYS_TO_NINETY_DAYS": [],
+    "NINETY_DAYS_TO_ONE_HUNDRED_EIGHTY_DAYS": [],
+    "ONE_HUNDRED_EIGHTY_DAYS_TO_THREE_HUNDRED_SIXTY_FIVE_DAYS": [],
+    "GREATER_THAN_THREE_HUNDRED_SIXTY_FIVE_DAYS": []
+  },
+  "SubscriptionGroupIdentifierItem": {},
+  "StatusResponse": {},
+  "MassExtendRenewalDateStatusResponse": {},
+  "_failures_value_set": [
+    "self",
+    "attribute",
+    "value"
+  ],
+  "_raw_failures_value_set": [
+    "self",
+    "attribute",
+    "value"
+  ],
+  "_raw_failures_default": [
+    "self"
+  ],
+  "_validate_raw_failures": [
+    "self",
+    "attribute",
+    "value"
+  ],
+  "PerformanceTestResultResponse": {},
+  "InAppOwnershipType": {
+    "FAMILY_SHARED": [],
+    "PURCHASED": [],
+    "ASSIGNED": []
+  },
+  "AdvancedCommerceDescriptors": {},
+  "RefundPreferenceV1": {
+    "UNDECLARED": [],
+    "PREFER_GRANT": [],
+    "PREFER_DECLINE": [],
+    "NO_PREFERENCE": []
+  },
+  "AdvancedCommerceSubscriptionPriceChangeRequestV1": {},
+  "PriceIncreaseStatus": {
+    "CUSTOMER_HAS_NOT_RESPONDED": [],
+    "CUSTOMER_CONSENTED_OR_WAS_NOTIFIED_WITHOUT_NEEDING_CONSENT": []
+  },
+  "AdvancedCommerceSubscriptionMigrateRequest": {},
+  "RevocationReason": {
+    "REFUNDED_FOR_OTHER_REASON": [],
+    "REFUNDED_DUE_TO_ISSUE": [],
+    "REFUNDED_DUE_TO_BUNDLE_UPGRADE": []
+  },
+  "ImageState": {
+    "PENDING": [],
+    "APPROVED": [],
+    "REJECTED": []
+  },
+  "AdvancedCommerceSubscriptionReactivateInAppRequestV1": {},
+  "DeliveryStatus": {
+    "DELIVERED": [],
+    "UNDELIVERED_QUALITY_ISSUE": [],
+    "UNDELIVERED_WRONG_ITEM": [],
+    "UNDELIVERED_SERVER_OUTAGE": [],
+    "UNDELIVERED_OTHER": []
+  },
+  "AssociateSeatRequest": {},
+  "SendAttemptResult": {
+    "SUCCESS": [],
+    "CIRCULAR_REDIRECT": [],
+    "INVALID_RESPONSE": [],
+    "NO_RESPONSE": [],
+    "OTHER": [],
+    "PREMATURE_CLOSE": [],
+    "SOCKET_ISSUE": [],
+    "TIMED_OUT": [],
+    "TLS_ISSUE": [],
+    "UNSUCCESSFUL_HTTP_RESPONSE_CODE": [],
+    "UNSUPPORTED_CHARSET": []
+  },
+  "DeliveryStatusV1": {
+    "DELIVERED_AND_WORKING_PROPERLY": [],
+    "DID_NOT_DELIVER_DUE_TO_QUALITY_ISSUE": [],
+    "DELIVERED_WRONG_ITEM": [],
+    "DID_NOT_DELIVER_DUE_TO_SERVER_OUTAGE": [],
+    "DID_NOT_DELIVER_DUE_TO_IN_GAME_CURRENCY_CHANGE": [],
+    "DID_NOT_DELIVER_FOR_OTHER_REASON": []
+  },
+  "AdvancedCommerceOneTimeChargeCreateRequestV1": {},
+  "ClaimSeatResponse": {},
+  "AppData": {},
+  "Summary": {},
+  "ClaimSeatRequest": {},
+  "metadata_key": [],
+  "metadata_type_key": [],
+  "metadata_required_key": [],
+  "metadata_none_value_key": [],
+  "validate_not_none": [
+    "instance",
+    "attribute",
+    "value"
+  ],
+  "_structure_required_value": [
+    "value",
+    "cl"
+  ],
+  "AppStoreServerLibraryEnumMeta": {
+    "__contains__": [
+      "c",
+      "val"
+    ],
+    "create_main_attr": [
+      "c",
+      "raw_field_name",
+      "raw_required",
+      "kw_only"
+    ],
+    "create_raw_attr": [
+      "c",
+      "field_name",
+      "required"
+    ]
+  },
+  "AttrsRawValueAware": {
+    "__attrs_post_init__": [
+      "self"
+    ]
+  },
+  "_get_cattrs_converter": [
+    "destination_class"
+  ],
+  "AdvancedCommerceSubscriptionModifyChangeItemV1": {},
+  "AdvancedCommerceSubscriptionCancelResponse": {
+    "__init__": [
+      "self"
+    ]
+  },
+  "RealtimeUrlResponse": {},
+  "Status": {
+    "ACTIVE": [],
+    "EXPIRED": [],
+    "BILLING_RETRY": [],
+    "BILLING_GRACE_PERIOD": [],
+    "REVOKED": []
+  },
+  "GroupType": {
+    "ORGANIZATION": [],
+    "CONSUMER": []
+  },
+  "JWSRenewalInfoDecodedPayload": {},
+  "DefaultConfigurationResponse": {},
+  "AdvancedCommerceTransactionInfo": {},
+  "AutoRenewStatus": {
+    "OFF": [],
+    "ON": []
+  },
+  "MassExtendRenewalDateResponse": {},
+  "MessageState": {
+    "PENDING": [],
+    "APPROVED": [],
+    "REJECTED": []
+  },
+  "UploadMessageRequestBody": {},
+  "OrderLookupResponse": {},
+  "AdvancedCommerceSubscriptionModifyPeriodChange": {},
+  "TransactionInfoResponse": {},
+  "ProductType": {
+    "AUTO_RENEWABLE": [],
+    "NON_RENEWABLE": [],
+    "CONSUMABLE": [],
+    "NON_CONSUMABLE": []
+  },
+  "Order": {
+    "ASCENDING": [],
+    "DESCENDING": []
+  },
+  "TransactionHistoryRequest": {},
+  "AdvancedCommerceOfferPeriod": {
+    "P3D": [],
+    "P1W": [],
+    "P2W": [],
+    "P1M": [],
+    "P2M": [],
+    "P3M": [],
+    "P6M": [],
+    "P9M": [],
+    "P1Y": []
+  },
+  "PerformanceTestRequest": {},
+  "AdvancedCommerceSubscriptionMigrateDescriptors": {},
+  "ExtendRenewalDateRequest": {},
+  "AdvancedCommerceSubscriptionModifyAddItem": {},
+  "AdvancedCommerceRequestRefundRequest": {},
+  "AdvancedCommerceRenewalItem": {},
+  "AdvancedCommerceSubscriptionModifyDescriptors": {},
+  "InvitationManagement": {
+    "APPLE": [],
+    "DEVELOPER": []
+  },
+  "AdvancedCommerceSubscriptionChangeMetadataItemV1": {},
+  "PerformanceTestConfig": {},
+  "JWSTransactionDecodedPayload": {},
+  "GetImageListResponse": {},
+  "HelperValidationUtils": {
+    "MAXIMUM_DESCRIPTION_LENGTH": [],
+    "MAXIMUM_DISPLAY_NAME_LENGTH": [],
+    "MAXIMUM_SKU_LENGTH": [],
+    "MIN_PERIOD": [],
+    "MAX_PERIOD": [],
+    "description_validator": [
+      "instance",
+      "attribute",
+      "value"
+    ],
+    "display_name_validator": [
+      "instance",
+      "attribute",
+      "value"
+    ],
+    "sku_validator": [
+      "instance",
+      "attribute",
+      "value"
+    ],
+    "period_count_validator": [
+      "instance",
+      "attribute",
+      "value"
+    ],
+    "items_validator": [
+      "instance",
+      "attribute",
+      "value"
+    ],
+    "dependent_skus_validator": [
+      "instance",
+      "attribute",
+      "value"
+    ]
+  },
+  "AdvancedCommerceOneTimeChargeItemV1": {},
+  "PurchasePlatform": {
+    "MAC_OS": [],
+    "IOS": [],
+    "TV_OS": [],
+    "VISION_OS": []
+  },
+  "AdvancedCommerceRequestRefundResponse": {
+    "__init__": [
+      "self"
+    ]
+  },
+  "DecodedRealtimeRequestBody": {},
+  "ResponseBodyV2": {},
+  "AbstractAdvancedCommerceItem": {},
+  "TransactionReason": {
+    "PURCHASE": [],
+    "RENEWAL": []
+  },
+  "GetGroupMembersResponse": {},
+  "BulletPoint": {},
+  "AdvancedCommerceRequestRefundRequestV1": {},
+  "AppTransaction": {},
+  "AdvancedCommerceSubscriptionMigrateRequestV1": {},
+  "AdvancedCommerceSubscriptionModifyChangeItem": {},
+  "AdvancedCommerceSubscriptionCreateRequestV1": {},
+  "AdvancedCommerceRequestInfo": {},
+  "Environment": {
+    "SANDBOX": [],
+    "PRODUCTION": [],
+    "XCODE": [],
+    "LOCAL_TESTING": []
+  },
+  "AbstractAdvancedCommerceResponse": {},
+  "AdvancedCommerceModifyBundleItem": {},
+  "RefundHistoryResponse": {},
+  "Data": {},
+  "AdvancedCommerceBundleItemsDetailsBundleItem": {},
+  "RealtimeRequestBody": {},
+  "AdvancedCommerceSubscriptionCreateItemV1": {},
+  "AdvancedCommerceSubscriptionPriceChangeItemV1": {},
+  "RenewalMultiSeatInfo": {},
+  "HeaderPosition": {
+    "ABOVE_BODY": [],
+    "ABOVE_IMAGE": []
+  },
+  "AlternateProduct": {},
+  "MassExtendRenewalDateRequest": {},
+  "AdvancedCommerceTransaction": {},
+  "Role": {
+    "NONE": [],
+    "ADMIN": []
+  },
+  "AdvancedCommerceSubscriptionCreateRequest": {},
+  "AdvancedCommerceSubscriptionModifyInAppRequestV1": {},
+  "AdvancedCommerceOfferReason": {
+    "ACQUISITION": [],
+    "WIN_BACK": [],
+    "RETENTION": []
+  },
+  "AdvancedCommerceRefundType": {
+    "FULL": [],
+    "PRORATED": [],
+    "CUSTOM": []
+  },
+  "AdvancedCommerceBundleItemsDetailsItem": {},
+  "AdvancedCommerceRefundItem": {},
+  "AdvancedCommerceOneTimeChargeItem": {},
+  "AdvancedCommerceSubscriptionMigrateResponse": {
+    "__init__": [
+      "self"
+    ]
+  },
+  "AdvancedCommerceInfo": {},
+  "AdvancedCommerceChangeMetadataBundleItem": {},
+  "AdvancedCommerceSeatPriceTier": {},
+  "StoreType": {
+    "CONSUMER": []
+  },
+  "ExtendReasonCode": {
+    "UNDECLARED": [],
+    "CUSTOMER_SATISFACTION": [],
+    "OTHER": [],
+    "SERVICE_ISSUE_OR_OUTAGE": []
+  },
+  "ConsumptionStatus": {
+    "UNDECLARED": [],
+    "NOT_CONSUMED": [],
+    "PARTIALLY_CONSUMED": [],
+    "FULLY_CONSUMED": []
+  },
+  "AdvancedCommerceSubscriptionChangeMetadataRequestV1": {},
+  "AdvancedCommercePriceIncreaseInfo": {},
+  "LifetimeDollarsRefunded": {
+    "UNDECLARED": [],
+    "ZERO_DOLLARS": [],
+    "ONE_CENT_TO_FORTY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "FIFTY_DOLLARS_TO_NINETY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "ONE_HUNDRED_DOLLARS_TO_FOUR_HUNDRED_NINETY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "FIVE_HUNDRED_DOLLARS_TO_NINE_HUNDRED_NINETY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "ONE_THOUSAND_DOLLARS_TO_ONE_THOUSAND_NINE_HUNDRED_NINETY_NINE_DOLLARS_AND_NINETY_NINE_CENTS": [],
+    "TWO_THOUSAND_DOLLARS_OR_GREATER": []
+  },
+  "RoleEntry": {},
+  "GetCustomerGroupsResponse": {},
+  "AdvancedCommerceSubscriptionRevokeResponse": {
+    "__init__": [
+      "self"
+    ]
+  },
+  "DefaultConfigurationRequest": {},
+  "GetImageListResponseItem": {}
+}
